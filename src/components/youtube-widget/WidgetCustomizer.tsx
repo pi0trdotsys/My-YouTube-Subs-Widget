@@ -70,11 +70,7 @@ const PRESETS: WidgetPreset[] = [
   },
 ];
 
-export function WidgetCustomizer({
-  config,
-  onChange,
-  className,
-}: WidgetCustomizerProps) {
+export function WidgetCustomizer({ config, onChange, className }: WidgetCustomizerProps) {
   function update<K extends keyof WidgetConfig>(key: K, value: WidgetConfig[K]) {
     onChange({ ...config, [key]: value });
   }
@@ -103,7 +99,7 @@ export function WidgetCustomizer({
                   "flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition-all",
                   config.usePreset === preset.id
                     ? "border-primary bg-primary/5 ring-1 ring-primary"
-                    : "border-border bg-card hover:bg-accent"
+                    : "border-border bg-card hover:bg-accent",
                 )}
               >
                 <div

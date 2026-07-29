@@ -23,7 +23,7 @@ export function PhoneMockup({ config, className }: PhoneMockupProps) {
     <div
       className={cn(
         "relative mx-auto w-full max-w-[360px] overflow-hidden rounded-[3rem] border-8 border-foreground/10 bg-background shadow-2xl",
-        className
+        className,
       )}
       style={{ aspectRatio: "9/19" }}
     >
@@ -31,8 +31,7 @@ export function PhoneMockup({ config, className }: PhoneMockupProps) {
       <div
         className="absolute inset-0"
         style={{
-          background:
-            "linear-gradient(160deg, #dbeafe 0%, #ede9fe 40%, #fce7f3 100%)",
+          background: "linear-gradient(160deg, #dbeafe 0%, #ede9fe 40%, #fce7f3 100%)",
         }}
       />
 

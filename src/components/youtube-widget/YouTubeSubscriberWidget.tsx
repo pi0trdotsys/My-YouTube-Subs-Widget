@@ -27,20 +27,9 @@ function YouTubeLogo({ color }: { color: string }) {
   );
 }
 
-export function YouTubeSubscriberWidget({
-  config,
-  className,
-}: YouTubeSubscriberWidgetProps) {
-  const {
-    count,
-    layout,
-    showLabel,
-    largeNumber,
-    background,
-    bgColor,
-    textColor,
-    accentColor,
-  } = config;
+export function YouTubeSubscriberWidget({ config, className }: YouTubeSubscriberWidgetProps) {
+  const { count, layout, showLabel, largeNumber, background, bgColor, textColor, accentColor } =
+    config;
 
   const backgroundStyle =
     background === "gradient"
@@ -54,7 +43,7 @@ export function YouTubeSubscriberWidget({
       className={cn(
         "relative flex aspect-[2/1] w-full items-center overflow-hidden rounded-3xl border transition-all",
         background === "glass" && "backdrop-blur-xl",
-        className
+        className,
       )}
       style={{
         ...backgroundStyle,
@@ -75,14 +64,12 @@ export function YouTubeSubscriberWidget({
             <span
               className={cn(
                 "font-bold leading-none tracking-tight",
-                largeNumber ? "text-4xl" : "text-3xl"
+                largeNumber ? "text-4xl" : "text-3xl",
               )}
             >
               {formatCount(count)}
             </span>
-            {showLabel && (
-              <span className="mt-1 text-sm font-medium opacity-80">subscribers</span>
-            )}
+            {showLabel && <span className="mt-1 text-sm font-medium opacity-80">subscribers</span>}
           </div>
         </div>
       )}
@@ -95,14 +82,12 @@ export function YouTubeSubscriberWidget({
           <span
             className={cn(
               "font-bold leading-none tracking-tight",
-              largeNumber ? "text-4xl" : "text-3xl"
+              largeNumber ? "text-4xl" : "text-3xl",
             )}
           >
             {formatCount(count)}
           </span>
-          {showLabel && (
-            <span className="text-xs font-medium opacity-80">subscribers</span>
-          )}
+          {showLabel && <span className="text-xs font-medium opacity-80">subscribers</span>}
         </div>
       )}
 
@@ -114,7 +99,7 @@ export function YouTubeSubscriberWidget({
           <span
             className={cn(
               "font-bold leading-none tracking-tight",
-              largeNumber ? "text-3xl" : "text-2xl"
+              largeNumber ? "text-3xl" : "text-2xl",
             )}
           >
             {formatCount(count)}

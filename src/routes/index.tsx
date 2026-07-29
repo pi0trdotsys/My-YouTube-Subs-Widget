@@ -56,9 +56,7 @@ function Index() {
         <PhoneMockup config={config} />
 
         <section className="rounded-2xl border bg-card p-5 shadow-sm">
-          <h2 className="mb-4 text-lg font-semibold text-card-foreground">
-            Customizacja
-          </h2>
+          <h2 className="mb-4 text-lg font-semibold text-card-foreground">Customizacja</h2>
           <WidgetCustomizer config={config} onChange={setConfig} />
         </section>
       </div>
