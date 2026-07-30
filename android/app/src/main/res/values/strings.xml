@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">My YouTube Subs</string>
+    <string name="widget_description">Licznik subskrybentów YouTube (2×1, skalowalny)</string>
+    <string name="subscribers">subscribers</string>
+    <string name="notif_channel_new_sub_name">Nowi subskrybenci</string>
+    <string name="notif_channel_new_sub_desc">Powiadomienia o każdym nowym subskrybencie kanału</string>
+</resources>

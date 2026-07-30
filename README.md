@@ -1,6 +1,28 @@
 # My YouTube Subs
 
-Potrzebuję widget mierzący moją liczbę subskrypcji na Youtube, prosty z możliwością customizacji, z możliwością skalowania do 2x1. Przygotuj tylko makiety
+Widget mierzący liczbę subskrypcji na YouTube — prosty, z możliwością customizacji i skalowania do **2×1**, wraz z **powiadomieniami o każdym nowym subskrybencie**.
+
+Repozytorium zawiera dwie części:
+
+- **Makiety (TypeScript / React)** — interaktywne makiety widgetu w [`src/`](src/), zbudowane w [Lovable](https://lovable.dev).
+- **Natywna aplikacja Android (Kotlin)** — pełna implementacja w [`android/`](android/): widget ekranu głównego (Jetpack Glance) skalowalny do 2×1 z zachowaniem najważniejszych informacji oraz powiadomienia o nowych subskrybentach (WorkManager + YouTube Data API v3). Szczegóły w [`android/README.md`](android/README.md).
+
+## Natywna aplikacja Android
+
+```sh
+cd android
+./gradlew :app:assembleDebug
+```
+
+| Warstwa | Technologia |
+|---|---|
+| UI konfiguracji | Jetpack Compose + Material 3 |
+| Widget ekranu głównego (2×1) | Jetpack **Glance** |
+| Odpytywanie w tle | **WorkManager** (co ~15 min) |
+| Powiadomienia | `NotificationCompat` |
+| Sieć / dane | OkHttp + kotlinx.serialization, YouTube Data API v3 |
+
+## Makiety (Lovable)
 
 This project was built with [Lovable](https://lovable.dev).
 
