@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="glasswp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/>
+      <stop offset="0.5" stop-color="#ede9fe"/>
+      <stop offset="1" stop-color="#fce7f3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- figure background -->
+  <rect x="0" y="0" width="700" height="450" rx="18" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+
+  <!-- ============ YouTube Red (top-left) ============ -->
+  <rect x="40" y="36" width="290" height="140" rx="24" fill="#FF0000"/>
+  <g transform="translate(66,82) scale(2)" fill="#ffffff">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </g>
+  <text x="130" y="114" font-size="30" font-weight="700" fill="#ffffff">1 247 893</text>
+  <text x="131" y="138" font-size="13" font-weight="500" fill="#ffffff" opacity="0.85">subscribers</text>
+  <text x="185" y="200" font-size="15" font-weight="600" fill="#52525b" text-anchor="middle">YouTube Red · poziomy</text>
+
+  <!-- ============ Dark Mode (top-right) ============ -->
+  <rect x="370" y="36" width="290" height="140" rx="24" fill="#18181B"/>
+  <g transform="translate(396,82) scale(2)" fill="#FF0000">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </g>
+  <text x="460" y="114" font-size="30" font-weight="700" fill="#ffffff">1 247 893</text>
+  <text x="461" y="138" font-size="13" font-weight="500" fill="#ffffff" opacity="0.85">subscribers</text>
+  <text x="515" y="200" font-size="15" font-weight="600" fill="#52525b" text-anchor="middle">Dark Mode · poziomy</text>
+
+  <!-- ============ Minimal White (bottom-left) ============ -->
+  <rect x="40" y="250" width="290" height="140" rx="24" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5"/>
+  <g transform="translate(66,296) scale(2)" fill="#FF0000">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </g>
+  <text x="130" y="328" font-size="30" font-weight="700" fill="#18181B">1 247 893</text>
+  <text x="131" y="352" font-size="13" font-weight="500" fill="#18181B" opacity="0.7">subscribers</text>
+  <text x="185" y="414" font-size="15" font-weight="600" fill="#52525b" text-anchor="middle">Minimal White · poziomy</text>
+
+  <!-- ============ Glass (bottom-right, pionowy, duża liczba) ============ -->
+  <rect x="370" y="250" width="290" height="140" rx="24" fill="url(#glasswp)"/>
+  <rect x="370" y="250" width="290" height="140" rx="24" fill="#ffffff" opacity="0.45" stroke="#ffffff" stroke-width="1.5"/>
+  <g transform="translate(498,272) scale(1.4)" fill="#FF0000">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </g>
+  <text x="515" y="335" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">1 247 893</text>
+  <text x="515" y="356" font-size="12" font-weight="500" fill="#ffffff" opacity="0.95" text-anchor="middle">subscribers</text>
+  <text x="515" y="414" font-size="15" font-weight="600" fill="#52525b" text-anchor="middle">Glass · pionowy</text>
+</svg>

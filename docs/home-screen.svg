@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" width="360" height="740" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="wp" x1="0" y1="0" x2="0.45" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/>
+      <stop offset="0.4" stop-color="#ede9fe"/>
+      <stop offset="1" stop-color="#fce7f3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- phone bezel + wallpaper -->
+  <rect x="2" y="2" width="356" height="736" rx="46" fill="none" stroke="#d4d4d8" stroke-width="4"/>
+  <rect x="8" y="8" width="344" height="724" rx="42" fill="url(#wp)"/>
+
+  <!-- status bar -->
+  <text x="30" y="42" font-size="14" font-weight="600" fill="#3f3f46">12:34</text>
+  <circle cx="296" cy="37" r="4" fill="#3f3f46"/>
+  <circle cx="308" cy="37" r="4" fill="#71717a"/>
+  <rect x="318" y="31" width="22" height="12" rx="3" fill="none" stroke="#52525b" stroke-width="1.5"/>
+  <rect x="320.5" y="33.5" width="14" height="7" rx="1.5" fill="#52525b"/>
+
+  <!-- app row 1 -->
+  <rect x="34"  y="86" width="46" height="46" rx="14" fill="#3b82f6"/>
+  <rect x="116" y="86" width="46" height="46" rx="14" fill="#10b981"/>
+  <rect x="198" y="86" width="46" height="46" rx="14" fill="#f59e0b"/>
+  <rect x="280" y="86" width="46" height="46" rx="14" fill="#8b5cf6"/>
+  <!-- app row 2 -->
+  <rect x="34"  y="156" width="46" height="46" rx="14" fill="#ef4444"/>
+  <rect x="116" y="156" width="46" height="46" rx="14" fill="#06b6d4"/>
+  <rect x="198" y="156" width="46" height="46" rx="14" fill="#ec4899"/>
+  <rect x="280" y="156" width="46" height="46" rx="14" fill="#6366f1"/>
+
+  <!-- 2x1 widget (YouTube Red preset) -->
+  <rect x="34" y="230" width="292" height="146" rx="26" fill="#FF0000"/>
+  <g transform="translate(62,279) scale(2)" fill="#ffffff">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </g>
+  <text x="128" y="311" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="0.5">1 247 893</text>
+  <text x="129" y="336" font-size="14" font-weight="500" fill="#ffffff" opacity="0.85">subscribers</text>
+
+  <!-- app row 3 -->
+  <rect x="34"  y="398" width="46" height="46" rx="14" fill="#14b8a6"/>
+  <rect x="116" y="398" width="46" height="46" rx="14" fill="#f97316"/>
+  <rect x="198" y="398" width="46" height="46" rx="14" fill="#84cc16"/>
+  <rect x="280" y="398" width="46" height="46" rx="14" fill="#d946ef"/>
+
+  <!-- home indicator -->
+  <rect x="140" y="706" width="80" height="5" rx="2.5" fill="#000000" opacity="0.18"/>
+</svg>

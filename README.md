@@ -7,6 +7,30 @@ Repozytorium zawiera dwie części:
 - **Makiety (TypeScript / React)** — interaktywne makiety widgetu w [`src/`](src/), zbudowane w [Lovable](https://lovable.dev).
 - **Natywna aplikacja Android (Kotlin)** — pełna implementacja w [`android/`](android/): widget ekranu głównego (Jetpack Glance) skalowalny do 2×1 z zachowaniem najważniejszych informacji oraz powiadomienia o nowych subskrybentach (WorkManager + YouTube Data API v3). Szczegóły w [`android/README.md`](android/README.md).
 
+## Podgląd
+
+<p align="center">
+  <img src="docs/home-screen.svg" alt="Widget 2×1 na ekranie głównym Androida" width="300">
+</p>
+
+Widget skaluje się do rozmiaru **2×1**, zachowując najważniejszą informację — logo i liczbę subskrybentów:
+
+<p align="center">
+  <img src="docs/widget-scaling.svg" alt="Skalowanie widgetu do 2×1" width="620">
+</p>
+
+Gotowe presety (układy poziomy/pionowy, tła jednolite / gradient / glass):
+
+<p align="center">
+  <img src="docs/widget-presets.svg" alt="Presety widgetu" width="620">
+</p>
+
+Powiadomienie o każdym nowym subskrybencie:
+
+<p align="center">
+  <img src="docs/notification.svg" alt="Powiadomienie o nowym subskrybencie" width="560">
+</p>
+
 ## Natywna aplikacja Android
 
 ```sh
