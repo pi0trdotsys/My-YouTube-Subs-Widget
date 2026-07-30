@@ -9,3 +9,9 @@
 /captures
 .externalNativeBuild
 .cxx
+
+# Podpisywanie (sekrety – nie commitować)
+keystore.properties
+*.keystore
+*.jks
+*.apk
