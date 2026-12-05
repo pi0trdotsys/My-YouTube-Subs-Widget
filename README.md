@@ -1,70 +1,94 @@
-# My YouTube Subs
+# My YouTube Subs Widget
 
-Widget mierzący liczbę subskrypcji na YouTube — prosty, z możliwością customizacji i skalowania do **2×1**, wraz z **powiadomieniami o każdym nowym subskrybencie**.
+**2×1 widget with YouTube subscriber count and new-sub notifications · Widżet 2×1 z liczbą subskrybentów YouTube i powiadomieniami o nowych**
 
-Repozytorium zawiera dwie części:
+🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
-- **Makiety (TypeScript / React)** — interaktywne makiety widgetu w [`src/`](src/), zbudowane w [Lovable](https://lovable.dev).
-- **Natywna aplikacja Android (Kotlin)** — pełna implementacja w [`android/`](android/): widget ekranu głównego (Jetpack Glance) skalowalny do 2×1 z zachowaniem najważniejszych informacji oraz powiadomienia o nowych subskrybentach (WorkManager + YouTube Data API v3). Szczegóły w [`android/README.md`](android/README.md).
+[![License](https://img.shields.io/github/license/pi0trdotsys/My-YouTube-Subs-Widget)](LICENSE) [![CI](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/actions/workflows/ci.yml)
 
-## Podgląd
+A widget that tracks your YouTube subscriber count — simple, customisable and scalable down to **2×1**, with **a notification for every new subscriber**.
 
-<p align="center">
-  <img src="docs/home-screen.svg" alt="Widget 2×1 na ekranie głównym Androida" width="300">
-</p>
+The repository has two parts:
 
-Widget skaluje się do rozmiaru **2×1**, zachowując najważniejszą informację — logo i liczbę subskrybentów:
+- **Mockups (TypeScript / React)** — interactive widget mockups in [`src/`](src/), built in [Lovable](https://lovable.dev).
+- **Native Android app (Kotlin)** — a full implementation in [`android/`](android/): a home-screen widget (Jetpack Glance) scalable to 2×1 while keeping the most important information, and new-subscriber notifications (WorkManager + YouTube Data API v3). Details in [`android/README.md`](android/README.md).
 
-<p align="center">
-  <img src="docs/widget-scaling.svg" alt="Skalowanie widgetu do 2×1" width="620">
-</p>
-
-Gotowe presety (układy poziomy/pionowy, tła jednolite / gradient / glass):
+## Screenshots
 
 <p align="center">
-  <img src="docs/widget-presets.svg" alt="Presety widgetu" width="620">
+  <img src="docs/home-screen.svg" alt="2×1 widget on the Android home screen" width="300">
 </p>
 
-Powiadomienie o każdym nowym subskrybencie:
+The widget scales down to **2×1**, keeping the most important information — the logo and the subscriber count:
 
 <p align="center">
-  <img src="docs/notification.svg" alt="Powiadomienie o nowym subskrybencie" width="560">
+  <img src="docs/widget-scaling.svg" alt="Widget scaling to 2×1" width="620">
 </p>
 
-## Natywna aplikacja Android
+Ready-made presets (horizontal/vertical layouts; solid, gradient or glass backgrounds):
+
+<p align="center">
+  <img src="docs/widget-presets.svg" alt="Widget presets" width="620">
+</p>
+
+A notification for every new subscriber:
+
+<p align="center">
+  <img src="docs/notification.svg" alt="New subscriber notification" width="560">
+</p>
+
+## Features
+
+- Home-screen widget with the YouTube subscriber count, scalable to 2×1.
+- Customisation: horizontal/vertical layouts and solid, gradient or glass backgrounds.
+- A notification for every new subscriber.
+- Background polling about every 15 minutes.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Configuration UI | Jetpack Compose + Material 3 |
+| Home-screen widget (2×1) | Jetpack **Glance** |
+| Background polling | **WorkManager** (about every 15 min) |
+| Notifications | `NotificationCompat` |
+| Network / data | OkHttp + kotlinx.serialization, YouTube Data API v3 |
+| Mockups | React, TanStack Start / Router, Tailwind CSS, TypeScript, Vite |
+
+## Getting started
+
+Native Android app:
 
 ```sh
 cd android
 ./gradlew :app:assembleDebug
 ```
 
-| Warstwa | Technologia |
-|---|---|
-| UI konfiguracji | Jetpack Compose + Material 3 |
-| Widget ekranu głównego (2×1) | Jetpack **Glance** |
-| Odpytywanie w tle | **WorkManager** (co ~15 min) |
-| Powiadomienia | `NotificationCompat` |
-| Sieć / dane | OkHttp + kotlinx.serialization, YouTube Data API v3 |
+A prebuilt APK is available from [Releases](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/releases/latest).
 
-## Makiety (Lovable)
+Mockups (Lovable project) — you need Node.js and npm ([install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)):
 
-This project was built with [Lovable](https://lovable.dev).
+```sh
+git clone https://github.com/pi0trdotsys/My-YouTube-Subs-Widget.git
+cd My-YouTube-Subs-Widget
+npm i
+npm run dev
+```
+
+## Project status
+
+Active
+
+## License
+
+MIT — see [LICENSE](LICENSE)
+
+---
 
 ## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/afbbc883-77a4-478c-9bf3-69113ecde2fe).
+This project was built with [Lovable](https://lovable.dev). Continue developing it in the [Lovable editor](https://lovable.dev/projects/afbbc883-77a4-478c-9bf3-69113ecde2fe).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
