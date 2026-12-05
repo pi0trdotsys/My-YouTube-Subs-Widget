@@ -6,12 +6,12 @@
 
 [![License](https://img.shields.io/github/license/pi0trdotsys/My-YouTube-Subs-Widget)](LICENSE) [![CI](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/actions/workflows/ci.yml)
 
-A widget that tracks your YouTube subscriber count — simple, customisable and scalable down to **2×1**, with **a notification for every new subscriber**.
+A widget that tracks your YouTube subscriber count - simple, customisable and scalable down to **2×1**, with **a notification for every new subscriber**.
 
 The repository has two parts:
 
-- **Mockups (TypeScript / React)** — interactive widget mockups in [`src/`](src/), built in [Lovable](https://lovable.dev).
-- **Native Android app (Kotlin)** — a full implementation in [`android/`](android/): a home-screen widget (Jetpack Glance) scalable to 2×1 while keeping the most important information, and new-subscriber notifications (WorkManager + YouTube Data API v3). Details in [`android/README.md`](android/README.md).
+- **Mockups (TypeScript / React)** - interactive widget mockups in [`src/`](src/), built in [Lovable](https://lovable.dev).
+- **Native Android app (Kotlin)** - a full implementation in [`android/`](android/): a home-screen widget (Jetpack Glance) scalable to 2×1 while keeping the most important information, and new-subscriber notifications (WorkManager + YouTube Data API v3). Details in [`android/README.md`](android/README.md).
 
 ## Screenshots
 
@@ -19,7 +19,7 @@ The repository has two parts:
   <img src="docs/home-screen.svg" alt="2×1 widget on the Android home screen" width="300">
 </p>
 
-The widget scales down to **2×1**, keeping the most important information — the logo and the subscriber count:
+The widget scales down to **2×1**, keeping the most important information - the logo and the subscriber count:
 
 <p align="center">
   <img src="docs/widget-scaling.svg" alt="Widget scaling to 2×1" width="620">
@@ -66,7 +66,7 @@ cd android
 
 A prebuilt APK is available from [Releases](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/releases/latest).
 
-Mockups (Lovable project) — you need Node.js and npm ([install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)):
+Mockups (Lovable project) - you need Node.js and npm ([install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)):
 
 ```sh
 git clone https://github.com/pi0trdotsys/My-YouTube-Subs-Widget.git
@@ -81,7 +81,7 @@ Active
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT - see [LICENSE](LICENSE)
 
 ---
 
