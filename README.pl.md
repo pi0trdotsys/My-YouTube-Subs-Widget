@@ -6,12 +6,12 @@
 
 [![License](https://img.shields.io/github/license/pi0trdotsys/My-YouTube-Subs-Widget)](LICENSE) [![CI](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/actions/workflows/ci.yml)
 
-Widget mierzący liczbę subskrypcji na YouTube — prosty, z możliwością customizacji i skalowania do **2×1**, wraz z **powiadomieniami o każdym nowym subskrybencie**.
+Widget mierzący liczbę subskrypcji na YouTube - prosty, z możliwością customizacji i skalowania do **2×1**, wraz z **powiadomieniami o każdym nowym subskrybencie**.
 
 Repozytorium zawiera dwie części:
 
-- **Makiety (TypeScript / React)** — interaktywne makiety widgetu w [`src/`](src/), zbudowane w [Lovable](https://lovable.dev).
-- **Natywna aplikacja Android (Kotlin)** — pełna implementacja w [`android/`](android/): widget ekranu głównego (Jetpack Glance) skalowalny do 2×1 z zachowaniem najważniejszych informacji oraz powiadomienia o nowych subskrybentach (WorkManager + YouTube Data API v3). Szczegóły w [`android/README.md`](android/README.md).
+- **Makiety (TypeScript / React)** - interaktywne makiety widgetu w [`src/`](src/), zbudowane w [Lovable](https://lovable.dev).
+- **Natywna aplikacja Android (Kotlin)** - pełna implementacja w [`android/`](android/): widget ekranu głównego (Jetpack Glance) skalowalny do 2×1 z zachowaniem najważniejszych informacji oraz powiadomienia o nowych subskrybentach (WorkManager + YouTube Data API v3). Szczegóły w [`android/README.md`](android/README.md).
 
 ## Podgląd
 
@@ -19,7 +19,7 @@ Repozytorium zawiera dwie części:
   <img src="docs/home-screen.svg" alt="Widget 2×1 na ekranie głównym Androida" width="300">
 </p>
 
-Widget skaluje się do rozmiaru **2×1**, zachowując najważniejszą informację — logo i liczbę subskrybentów:
+Widget skaluje się do rozmiaru **2×1**, zachowując najważniejszą informację - logo i liczbę subskrybentów:
 
 <p align="center">
   <img src="docs/widget-scaling.svg" alt="Skalowanie widgetu do 2×1" width="620">
@@ -66,7 +66,7 @@ cd android
 
 Gotowy plik APK jest w [Releases](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/releases/latest).
 
-Makiety (projekt Lovable) — potrzebne są Node.js i npm ([instalacja przez nvm](https://github.com/nvm-sh/nvm#installing-and-updating)):
+Makiety (projekt Lovable) - potrzebne są Node.js i npm ([instalacja przez nvm](https://github.com/nvm-sh/nvm#installing-and-updating)):
 
 ```sh
 git clone https://github.com/pi0trdotsys/My-YouTube-Subs-Widget.git
@@ -81,7 +81,7 @@ Aktywny
 
 ## Licencja
 
-MIT — zob. [LICENSE](LICENSE)
+MIT - zob. [LICENSE](LICENSE)
 
 ---
 
