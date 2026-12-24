@@ -94,6 +94,8 @@ fun MainScreen(
         Card(modifier = Modifier.fillMaxWidth()) {
             UpdateCard(Modifier.padding(20.dp), remember { UpdateTexts(true) })
         }
+
+        StudioBadge()
     }
 }
 
