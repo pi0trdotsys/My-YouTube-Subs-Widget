@@ -29,6 +29,7 @@ class MainActivity : ComponentActivity() {
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* wynik nieistotny */ }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        showAppSplash()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
