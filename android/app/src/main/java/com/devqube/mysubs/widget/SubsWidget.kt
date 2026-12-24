@@ -3,6 +3,9 @@ package com.devqube.mysubs.widget
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
@@ -35,9 +38,11 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.devqube.mysubs.MainActivity
 import com.devqube.mysubs.R
+import com.devqube.mysubs.data.AppLanguage
 import com.devqube.mysubs.data.ConfigRepository
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetLayout
+import com.devqube.mysubs.data.subscribersWord
 
 /**
  * Widget ekranu głównego oparty na Glance. Skaluje się swobodnie; przy najmniejszym
@@ -51,7 +56,11 @@ class SubsWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val config = ConfigRepository(context).get()
-        provideContent { WidgetBody(config) }
+        provideContent {
+            val polish by AppLanguage.polish.collectAsState()
+            // key: zmiana języka przerysowuje całą treść, bo napisy i zapis liczb nie są parametrami.
+            key(polish) { WidgetBody(config) }
+        }
     }
 }
 
@@ -97,7 +106,7 @@ private fun WidgetBody(config: WidgetConfig) {
                     Count(config.count, textColor, if (config.largeNumber) 34.sp else 28.sp)
                     if (config.showLabel) {
                         Spacer(GlanceModifier.height(2.dp))
-                        Label(textColor)
+                        Label(config.count, textColor)
                     }
                 }
             }
@@ -112,7 +121,7 @@ private fun WidgetBody(config: WidgetConfig) {
                 Count(config.count, textColor, if (config.largeNumber) 34.sp else 28.sp, TextAlign.Center)
                 if (config.showLabel) {
                     Spacer(GlanceModifier.height(2.dp))
-                    Label(textColor)
+                    Label(config.count, textColor)
                 }
             }
 
@@ -159,9 +168,9 @@ private fun Count(
 }
 
 @Composable
-private fun Label(color: ColorProvider) {
+private fun Label(count: Long, color: ColorProvider) {
     Text(
-        text = "subscribers",
+        text = subscribersWord(count),
         style = TextStyle(color = color, fontSize = 12.sp, fontWeight = FontWeight.Medium),
         maxLines = 1,
     )

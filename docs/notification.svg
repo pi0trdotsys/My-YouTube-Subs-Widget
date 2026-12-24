@@ -12,7 +12,7 @@
   </g>
 
   <!-- text -->
-  <text x="108" y="55" font-size="12" font-weight="500" fill="#71717a">My YouTube Subs · teraz</text>
-  <text x="108" y="80" font-size="17" font-weight="700" fill="#18181b">Nowy subskrybent!</text>
-  <text x="108" y="104" font-size="14" font-weight="400" fill="#3f3f46">Twój kanał ma teraz 1 247 894 subskrybentów</text>
+  <text x="108" y="55" font-size="12" font-weight="500" fill="#71717a">My YouTube Subs · now</text>
+  <text x="108" y="80" font-size="17" font-weight="700" fill="#18181b">New subscriber!</text>
+  <text x="108" y="104" font-size="14" font-weight="400" fill="#3f3f46">Your channel now has 1,247,894 subscribers</text>
 </svg>

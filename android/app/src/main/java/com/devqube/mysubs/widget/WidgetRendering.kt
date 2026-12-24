@@ -6,16 +6,14 @@ import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
+import com.devqube.mysubs.data.AppLanguage
 import com.devqube.mysubs.data.WidgetBackground
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.adjustColor
 import java.text.NumberFormat
-import java.util.Locale
 
-private val plFormatter: NumberFormat = NumberFormat.getInstance(Locale.forLanguageTag("pl-PL"))
-
-/** Odpowiednik formatCount() z makiet — grupowanie tysięcy wg pl-PL. */
-fun formatCount(count: Long): String = plFormatter.format(count)
+/** Odpowiednik formatCount() z makiet — „1 247 893” po polsku, „1,247,893” po angielsku. */
+fun formatCount(count: Long): String = NumberFormat.getInstance(AppLanguage.locale).format(count)
 
 /**
  * Rysuje tło widgetu (zaokrąglony prostokąt) jako bitmapę o dokładnym rozmiarze piksela,

@@ -11,7 +11,7 @@ W tym folderze jest aplikacja. Do czego służy, jak ją zainstalować, skąd wz
 - Gdy jest węższy niż 170 dp albo niższy niż 56 dp, sam przechodzi w układ kompaktowy: logo i liczba, bez względu na wybrany układ. Tak zwykle wygląda w 2×1.
 - Kolory, układ i tło są takie jak w makietach. Tło jest rysowane jako bitmapa z zaokrąglonymi rogami (`widget/WidgetRendering.kt`), żeby rogi były ostre na każdej wersji Androida.
 - „Glass” to półprzezroczysty kolor. Widget nie może rozmyć tapety pod sobą.
-- Liczby są zapisane po polsku, z odstępami: 1 247 893. Dotknięcie widgetu otwiera aplikację.
+- Zapis liczb idzie za językiem aplikacji: 1 247 893 po polsku, 1,247,893 po angielsku. Dotknięcie widgetu otwiera aplikację.
 
 ## Sprawdzanie liczby subskrybentów
 
@@ -26,7 +26,7 @@ Po zmianie kanału liczenie zaczyna się od nowa: pierwszy odczyt nie daje powia
 
 ## Ustawienia
 
-Wszystko jest na jednym ekranie: podgląd, przycisk dodający widget, `Customizacja` (wygląd: gotowe style w `Presety`, własny w `Custom`), `Dane kanału` i `Aktualizacje`. Aplikacja trzyma ustawienia w DataStore. Dopóki nie wpiszesz ID kanału i klucza, widget pokazuje przykładową liczbę z makiet.
+Wszystko jest na jednym ekranie: podgląd, przycisk dodający widget, `Customizacja` (wygląd: gotowe style w `Presety`, własny w `Custom`), `Dane kanału`, `Język` i `Aktualizacje`. Aplikacja trzyma ustawienia w DataStore. Dopóki nie wpiszesz ID kanału i klucza, widget pokazuje przykładową liczbę z makiet.
 
 ## Aktualizacje
 
@@ -55,6 +55,7 @@ Wszystko jest w `app/src/main/java/com/devqube/mysubs/`.
 |---|---|
 | `MainActivity.kt` | uruchamia ekran, prosi o zgodę na powiadomienia |
 | `data/WidgetConfig.kt` | ustawienia i gotowe style, takie same jak w makietach (`types.ts`, `PRESETS`) |
+| `MySubsApp.kt`, `data/AppLanguage.kt` | język aplikacji, widgetu i powiadomień; każdy tekst to para `tr("po polsku", "in English")` |
 | `data/ConfigRepository.kt` | zapis ustawień i ostatniej liczby |
 | `data/YouTubeRepository.kt` | zapytania do YouTube Data API v3 |
 | `ui/` | ekran aplikacji, rysunek telefonu z podglądem i motyw |

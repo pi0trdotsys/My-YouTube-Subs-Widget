@@ -9,6 +9,7 @@ import androidx.work.ListenableWorker
 import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
 import androidx.work.testing.TestListenableWorkerBuilder
+import com.devqube.mysubs.data.AppLanguage
 import com.devqube.mysubs.data.ConfigRepository
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetLayout
@@ -39,6 +40,7 @@ class SubsSyncWorkerTest {
 
     @Before
     fun chooseChannelA() = runBlocking {
+        AppLanguage.setForTest(polish = true)
         shadowOf(context).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         context.appDataStore.edit { it.clear() }
         repo.update { WidgetConfig(channelId = "A", apiKey = "klucz") }
@@ -75,6 +77,16 @@ class SubsSyncWorkerTest {
 
         sync(subscribers = 5_001)
         assertEquals("prawdziwy przyrost", listOf("🎉 Nowy subskrybent!"), shownTitles())
+    }
+
+    @Test
+    fun theNotificationSpeaksTheLanguageOfTheApp() = runBlocking {
+        AppLanguage.setForTest(polish = false)
+        sync(subscribers = 1_200)
+        sync(subscribers = 1_205)
+        assertEquals(listOf("🎉 +5 new subscribers!"), shownTitles())
+        assertEquals("New subscribers", notifications.getNotificationChannel("new_subscriber").name)
+        assertEquals("Kanał A now has 1,205 subscribers", shadowOf(notifications).allNotifications.single().extras.getString(Notification.EXTRA_TEXT))
     }
 
     @Test

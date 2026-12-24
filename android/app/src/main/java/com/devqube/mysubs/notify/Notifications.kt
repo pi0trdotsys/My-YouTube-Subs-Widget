@@ -13,6 +13,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.devqube.mysubs.MainActivity
 import com.devqube.mysubs.R
+import com.devqube.mysubs.data.subscribersWord
+import com.devqube.mysubs.data.tr
 import com.devqube.mysubs.widget.formatCount
 
 object Notifications {
@@ -23,13 +25,16 @@ object Notifications {
     fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(NotificationManager::class.java)
-        if (manager.getNotificationChannel(CHANNEL_NEW_SUB) != null) return
+        // Dla istniejącego kanału zmienia się tylko nazwa i opis; wybory użytkownika zostają.
         val channel = NotificationChannel(
             CHANNEL_NEW_SUB,
-            context.getString(R.string.notif_channel_new_sub_name),
+            tr("Nowi subskrybenci", "New subscribers"),
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply {
-            description = context.getString(R.string.notif_channel_new_sub_desc)
+            description = tr(
+                "Powiadomienia o każdym nowym subskrybencie kanału",
+                "Notifications about every new subscriber of the channel",
+            )
         }
         manager.createNotificationChannel(channel)
     }
@@ -50,12 +55,12 @@ object Notifications {
         }
 
         val title = if (delta == 1L) {
-            "🎉 Nowy subskrybent!"
+            tr("🎉 Nowy subskrybent!", "🎉 New subscriber!")
         } else {
-            "🎉 +${formatCount(delta)} nowych subskrybentów!"
+            tr("🎉 +${formatCount(delta)} nowych subskrybentów!", "🎉 +${formatCount(delta)} new subscribers!")
         }
-        val who = channelTitle.ifBlank { "Twój kanał" }
-        val text = "$who ma teraz ${formatCount(total)} subskrybentów"
+        val who = channelTitle.ifBlank { tr("Twój kanał", "Your channel") }
+        val text = tr("$who ma teraz", "$who now has") + " ${formatCount(total)} ${subscribersWord(total)}"
 
         val contentIntent = PendingIntent.getActivity(
             context,
