@@ -13,9 +13,10 @@ import com.devqube.mysubs.widget.SubsWidget
  * Cyklicznie odpytuje YouTube o liczbę subskrybentów, wykrywa przyrost,
  * pokazuje powiadomienie o nowych subskrybentach i odświeża widget.
  */
-class SubsSyncWorker(
+class SubsSyncWorker @JvmOverloads constructor(
     appContext: Context,
     params: WorkerParameters,
+    private val youTube: YouTubeRepository = YouTubeRepository(),
 ) : CoroutineWorker(appContext, params) {
 
     override suspend fun doWork(): Result {
@@ -28,27 +29,21 @@ class SubsSyncWorker(
             return Result.success()
         }
 
-        val stats = YouTubeRepository().fetchStats(config.channelId, config.apiKey).getOrElse {
+        val stats = youTube.fetchStats(config.channelId, config.apiKey).getOrElse {
             return Result.retry()
         }
 
-        val previous = repo.lastKnownCount()
-        val current = stats.subscriberCount
-        val title = stats.title.ifBlank { config.channelTitle }
-
-        repo.save(config.copy(count = current, channelTitle = title))
-
-        // Powiadom tylko o realnym przyroście (pomijamy pierwszy pomiar, gdy previous == 0).
-        if (config.notifyOnNewSub && previous in 1 until current) {
+        // Pobieranie potrafi trwać kilkanaście sekund, więc od tej chwili liczą się ustawienia zapisane teraz, a nie `config`.
+        val saved = repo.saveStats(config.channelId, stats)
+        if (saved != null && saved.gained > 0 && saved.config.notifyOnNewSub) {
             Notifications.notifyNewSubscribers(
                 context = applicationContext,
-                delta = current - previous,
-                total = current,
-                channelTitle = title,
+                delta = saved.gained,
+                total = saved.config.count,
+                channelTitle = saved.config.channelTitle,
             )
         }
 
-        repo.setLastKnownCount(current)
         SubsWidget().updateAll(applicationContext)
         return Result.success()
     }
