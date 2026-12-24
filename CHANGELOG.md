@@ -9,6 +9,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej. Nowa wersja to n
 - Zmiany wprowadzone w aplikacji w trakcie odświeżania licznika już nie znikają.
 - Zmiana kanału nie daje już fałszywego powiadomienia „+N nowych subskrybentów”.
 - Po zapisaniu kanału od razu odświeża się nowy kanał, a nie poprzedni.
+- Nowa liczba i wybrany styl od razu trafiają na widget. Wcześniej zmiana zrobiona krótko po poprzedniej mogła na nim nie być widoczna aż do kolejnego odświeżenia.
 - Animowany ekran startowy z logo NullPointer Studio.
 - Aplikacja raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.
 

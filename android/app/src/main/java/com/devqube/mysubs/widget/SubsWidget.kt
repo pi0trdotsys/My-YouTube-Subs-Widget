@@ -55,8 +55,11 @@ class SubsWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val config = ConfigRepository(context).get()
+        val repo = ConfigRepository(context)
+        val saved = repo.get()
         provideContent {
+            // Zbierane tutaj: dopóki widget działa (blisko minutę), update() nie uruchamia provideGlance od nowa.
+            val config by repo.configFlow.collectAsState(initial = saved)
             val polish by AppLanguage.polish.collectAsState()
             // key: zmiana języka przerysowuje całą treść, bo napisy i zapis liczb nie są parametrami.
             key(polish) { WidgetBody(config) }
