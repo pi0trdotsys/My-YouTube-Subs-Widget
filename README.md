@@ -114,7 +114,7 @@ If Gradle can't find the SDK, create `android/local.properties` with the line `s
 | [`android/`](android/README.md) | the app, with a description of the widget, the checks and the code |
 | `src/` | interactive web mockups of the widget, with a sample number |
 | `docs/screenshots/` | the pictures shown above, in English (`en`) and in Polish (`pl`) |
-| [`CHANGELOG.md`](CHANGELOG.md) | changes in every version, in Polish; the app shows the same text before and after an update |
+| [`CHANGELOG.md`](CHANGELOG.md) | changes in every version, in Polish and since 1.1.0 also in English; the app shows the same text before and after an update |
 
 Tests of the app need neither a phone nor an API key, so they don't check the connection with YouTube:
 
