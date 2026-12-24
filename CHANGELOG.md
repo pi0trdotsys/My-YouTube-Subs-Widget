@@ -9,6 +9,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej. Nowa wersja to n
 - Zmiana kanału nie daje już fałszywego powiadomienia „+N nowych subskrybentów”.
 - Po zapisaniu kanału od razu odświeża się nowy kanał, a nie poprzedni.
 - Animowany ekran startowy z logo NullPointer Studio.
+- Aplikacja raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.
 
 ## 1.0.0 (2026-07-30)
 

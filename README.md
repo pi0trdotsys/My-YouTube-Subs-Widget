@@ -57,7 +57,7 @@ A notification about a new subscriber:
 
 ### Update
 
-The app looks for a new version when you open it, at most every 6 hours. Before the update it lists every change since your version, including the versions you skipped. Then it downloads the APK, checks its SHA-256, package name, version and signature, and hands it to Android. The first time, Android asks whether My YouTube Subs may install apps. Your settings and the widget stay, and after the update the app shows once what is new.
+The app looks for a new version when you open it, at most every 6 hours. About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of changes and an **Update** button. A switch in the **Updates** section turns the notifications off. Before the update it lists every change since your version, including the versions you skipped. Then it downloads the APK, checks its SHA-256, package name, version and signature, and hands it to Android. The first time, Android asks whether My YouTube Subs may install apps. Your settings and the widget stay, and after the update the app shows once what is new.
 
 You can also check yourself under **Aktualizacje** (Updates) at the bottom of the screen, where the history of changes is kept.
 

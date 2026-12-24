@@ -57,7 +57,7 @@ Powiadomienie o nowym subskrybencie:
 
 ### Aktualizacja
 
-Aplikacja szuka nowej wersji po otwarciu, najwyżej co 6 godzin. Przed aktualizacją wypisuje wszystkie zmiany od Twojej wersji, także z pominiętych wydań. Potem pobiera plik APK, sprawdza jego sumę SHA-256, nazwę pakietu, wersję i podpis i oddaje go Androidowi. Za pierwszym razem Android zapyta, czy My YouTube Subs może instalować aplikacje. Ustawienia i widget zostają, a po aktualizacji aplikacja raz pokazuje, co nowego.
+Aplikacja szuka nowej wersji po otwarciu, najwyżej co 6 godzin. Raz na dobę sprawdza też w tle, także gdy nikt jej nie otwiera, i wysyła jedno powiadomienie na wersję: z listą zmian i przyciskiem **Zaktualizuj**. Powiadomienia wyłączysz przełącznikiem w sekcji **Aktualizacje**. Przed aktualizacją wypisuje wszystkie zmiany od Twojej wersji, także z pominiętych wydań. Potem pobiera plik APK, sprawdza jego sumę SHA-256, nazwę pakietu, wersję i podpis i oddaje go Androidowi. Za pierwszym razem Android zapyta, czy My YouTube Subs może instalować aplikacje. Ustawienia i widget zostają, a po aktualizacji aplikacja raz pokazuje, co nowego.
 
 Możesz też sprawdzić to samodzielnie w części **Aktualizacje** na dole ekranu, gdzie zostaje historia zmian.
 
