@@ -109,17 +109,21 @@ private fun WidgetBody(config: WidgetConfig) {
         )
 
         when (layout) {
-            WidgetLayout.HORIZONTAL -> Row(
-                modifier = GlanceModifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Logo(accentFilter, if (config.largeNumber) 44.dp else 36.dp)
-                Spacer(GlanceModifier.width(12.dp))
-                Column(verticalAlignment = Alignment.CenterVertically) {
-                    Count(config.count, textColor, if (config.largeNumber) 34 else 28, size.width - 32.dp - 12.dp - if (config.largeNumber) 44.dp else 36.dp)
-                    if (config.showLabel) {
-                        Spacer(GlanceModifier.height(2.dp))
-                        Label(config.count, textColor)
+            WidgetLayout.HORIZONTAL -> {
+                val logo = if (config.largeNumber) 44.dp else 36.dp
+                val room = size.width - 32.dp - 12.dp - logo
+                Row(
+                    modifier = GlanceModifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Logo(accentFilter, logo)
+                    Spacer(GlanceModifier.width(12.dp))
+                    Column(verticalAlignment = Alignment.CenterVertically) {
+                        Count(config.count, textColor, if (config.largeNumber) 34 else 28, room)
+                        if (config.showLabel) {
+                            Spacer(GlanceModifier.height(2.dp))
+                            Label(config.count, textColor, room)
+                        }
                     }
                 }
             }
@@ -134,7 +138,7 @@ private fun WidgetBody(config: WidgetConfig) {
                 Count(config.count, textColor, if (config.largeNumber) 34 else 28, size.width - 24.dp, TextAlign.Center)
                 if (config.showLabel) {
                     Spacer(GlanceModifier.height(2.dp))
-                    Label(config.count, textColor)
+                    Label(config.count, textColor, size.width - 24.dp)
                 }
             }
 
@@ -169,19 +173,13 @@ private fun Count(
     room: Dp,
     align: TextAlign = TextAlign.Start,
 ) {
-    val text = formatCount(count)
-    val metrics = LocalContext.current.resources.displayMetrics
-    val paint = Paint().apply { typeface = Typeface.DEFAULT_BOLD }
     // Liczba to cały sens widgetu, więc w wąskim rozmiarze maleje, zamiast kończyć się wielokropkiem.
-    val fontSize = fittingSize(largest, room.value * metrics.density) { sp ->
-        paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp.toFloat(), metrics)
-        paint.measureText(text)
-    }
+    val text = formatCount(count)
     Text(
         text = text,
         style = TextStyle(
             color = color,
-            fontSize = fontSize.sp,
+            fontSize = fittingSize(largest, room, text).sp,
             fontWeight = FontWeight.Bold,
             textAlign = align,
         ),
@@ -190,14 +188,26 @@ private fun Count(
 }
 
 @Composable
-private fun Label(count: Long, color: ColorProvider) {
+private fun Label(count: Long, color: ColorProvider, room: Dp) {
+    val text = subscribersWord(count)
     Text(
-        text = subscribersWord(count),
-        style = TextStyle(color = color, fontSize = 12.sp, fontWeight = FontWeight.Medium),
+        text = text,
+        style = TextStyle(color = color, fontSize = fittingSize(12, room, text).sp, fontWeight = FontWeight.Medium),
         maxLines = 1,
     )
 }
 
-/** Największy rozmiar od [largest] w dół, przy którym tekst mieści się w [room] z małym zapasem; nie mniej niż 12. */
+/** Rozmiar w sp, przy którym [text] mieści się w [room] także z większą czcionką ustawioną w telefonie. */
+@Composable
+private fun fittingSize(largest: Int, room: Dp, text: String): Int {
+    val metrics = LocalContext.current.resources.displayMetrics
+    val paint = Paint().apply { typeface = Typeface.DEFAULT_BOLD }
+    return fittingSize(largest, room.value * metrics.density) { sp ->
+        paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp.toFloat(), metrics)
+        paint.measureText(text)
+    }
+}
+
+/** Największy rozmiar od [largest] w dół, przy którym tekst mieści się w [room] z małym zapasem; nie mniej niż 8. */
 internal fun fittingSize(largest: Int, room: Float, widthAt: (Int) -> Float): Int =
-    (largest downTo 12).firstOrNull { widthAt(it) * 1.04f <= room } ?: 12
+    (largest downTo 8).firstOrNull { widthAt(it) * 1.04f <= room } ?: 8

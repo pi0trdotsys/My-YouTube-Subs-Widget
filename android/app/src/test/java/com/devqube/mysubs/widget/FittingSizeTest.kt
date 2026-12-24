@@ -15,5 +15,5 @@ class FittingSizeTest {
         assert(fitted * 9 * 0.5f <= 100f)
     }
 
-    @Test fun `it never gets too small to read`() = assertEquals(12, size(digits = 9, room = 10f))
+    @Test fun `it never gets too small to read`() = assertEquals(8, size(digits = 9, room = 10f))
 }
