@@ -29,6 +29,7 @@ import com.devqube.mysubs.data.WidgetBackground
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetLayout
 import com.devqube.mysubs.data.adjustColor
+import com.devqube.mysubs.data.subscribersWord
 import com.devqube.mysubs.widget.formatCount
 
 /** Podgląd widgetu 1:1 z makietą YouTubeSubscriberWidget.tsx (proporcje 2×1). */
@@ -68,7 +69,7 @@ fun WidgetPreview(config: WidgetConfig, modifier: Modifier = Modifier) {
                 Logo(accent, if (config.largeNumber) 56.dp else 44.dp)
                 Column {
                     CountText(config.count, textColor, if (config.largeNumber) 40.sp else 34.sp)
-                    if (config.showLabel) LabelText(textColor, 14.sp)
+                    if (config.showLabel) LabelText(config.count, textColor, 14.sp)
                 }
             }
 
@@ -79,7 +80,7 @@ fun WidgetPreview(config: WidgetConfig, modifier: Modifier = Modifier) {
             ) {
                 Logo(accent, if (config.largeNumber) 48.dp else 36.dp)
                 CountText(config.count, textColor, if (config.largeNumber) 40.sp else 34.sp)
-                if (config.showLabel) LabelText(textColor, 12.sp)
+                if (config.showLabel) LabelText(config.count, textColor, 12.sp)
             }
 
             WidgetLayout.COMPACT -> Row(
@@ -116,9 +117,9 @@ private fun CountText(count: Long, color: Color, size: androidx.compose.ui.unit.
 }
 
 @Composable
-private fun LabelText(color: Color, size: androidx.compose.ui.unit.TextUnit) {
+private fun LabelText(count: Long, color: Color, size: androidx.compose.ui.unit.TextUnit) {
     Text(
-        text = "subscribers",
+        text = subscribersWord(count),
         color = color.copy(alpha = 0.8f),
         fontSize = size,
         fontWeight = FontWeight.Medium,

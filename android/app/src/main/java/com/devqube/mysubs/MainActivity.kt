@@ -1,6 +1,7 @@
 package com.devqube.mysubs
 
 import android.Manifest
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -14,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.devqube.mysubs.data.AppLanguage
 import com.devqube.mysubs.notify.Notifications
 import com.devqube.mysubs.ui.MainScreen
 import com.devqube.mysubs.ui.MainViewModel
@@ -28,10 +30,13 @@ class MainActivity : ComponentActivity() {
     private val requestNotificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* wynik nieistotny */ }
 
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         showAppSplash()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        AppLanguage.refresh(this)
 
         Notifications.ensureChannel(this)
         WorkScheduler.ensureScheduled(this)
@@ -50,7 +55,8 @@ class MainActivity : ComponentActivity() {
                         onSaveChannel = vm::saveChannel,
                         onRefreshNow = vm::refreshNow,
                     )
-                    UpdateHost(remember { UpdateTexts(true) })
+                    val polish by AppLanguage.polish.collectAsState()
+                    UpdateHost(remember(polish) { UpdateTexts(polish) })
                 }
             }
         }

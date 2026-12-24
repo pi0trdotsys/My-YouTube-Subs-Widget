@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -22,21 +23,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.devqube.mysubs.data.WIDGET_PRESETS
 import com.devqube.mysubs.data.WidgetBackground
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetLayout
 import com.devqube.mysubs.data.WidgetPreset
+import com.devqube.mysubs.data.tr
 
 @Composable
 fun Customizer(
@@ -45,11 +50,11 @@ fun Customizer(
     onApplyPreset: (WidgetPreset) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         TabRow(selectedTabIndex = tab) {
-            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Presety") })
+            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(tr("Presety", "Presets")) })
             Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Custom") })
         }
 
@@ -102,22 +107,22 @@ private fun PresetGrid(selectedId: String, onApplyPreset: (WidgetPreset) -> Unit
 private fun CustomControls(config: WidgetConfig, onChange: (WidgetConfig) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         // Układ
-        SectionLabel("Układ")
+        SectionLabel(tr("Układ", "Layout"))
         ChoiceRow(
             options = listOf(
-                WidgetLayout.HORIZONTAL to "Poziomy",
-                WidgetLayout.VERTICAL to "Pionowy",
-                WidgetLayout.COMPACT to "Kompakt",
+                WidgetLayout.HORIZONTAL to tr("Poziomy", "Horizontal"),
+                WidgetLayout.VERTICAL to tr("Pionowy", "Vertical"),
+                WidgetLayout.COMPACT to tr("Kompakt", "Compact"),
             ),
             selected = config.layout,
             onSelect = { onChange(config.copy(layout = it)) },
         )
 
         // Tło
-        SectionLabel("Tło")
+        SectionLabel(tr("Tło", "Background"))
         ChoiceRow(
             options = listOf(
-                WidgetBackground.SOLID to "Jednolite",
+                WidgetBackground.SOLID to tr("Jednolite", "Solid"),
                 WidgetBackground.GRADIENT to "Gradient",
                 WidgetBackground.GLASS to "Glass",
             ),
@@ -126,17 +131,17 @@ private fun CustomControls(config: WidgetConfig, onChange: (WidgetConfig) -> Uni
         )
 
         // Kolory
-        SectionLabel("Kolory")
-        ColorField("Tło", config.bgColor) { onChange(config.copy(bgColor = it)) }
-        ColorField("Tekst", config.textColor) { onChange(config.copy(textColor = it)) }
-        ColorField("Akcent", config.accentColor) { onChange(config.copy(accentColor = it)) }
+        SectionLabel(tr("Kolory", "Colors"))
+        ColorField(tr("Tło", "Background"), config.bgColor) { onChange(config.copy(bgColor = it)) }
+        ColorField(tr("Tekst", "Text"), config.textColor) { onChange(config.copy(textColor = it)) }
+        ColorField(tr("Akcent", "Accent"), config.accentColor) { onChange(config.copy(accentColor = it)) }
 
         // Opcje
-        SectionLabel("Opcje")
-        ToggleRow("Pokaż etykietę subscribers", config.showLabel) {
+        SectionLabel(tr("Opcje", "Options"))
+        ToggleRow(tr("Pokaż etykietę „subskrybentów”", "Show the “subscribers” label"), config.showLabel) {
             onChange(config.copy(showLabel = it))
         }
-        ToggleRow("Większa liczba", config.largeNumber) {
+        ToggleRow(tr("Większa liczba", "Larger number"), config.largeNumber) {
             onChange(config.copy(largeNumber = it))
         }
     }
@@ -148,7 +153,7 @@ private fun SectionLabel(text: String) {
 }
 
 @Composable
-private fun <T> ChoiceRow(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+internal fun <T> ChoiceRow(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         options.forEach { (value, label) ->
             val isSelected = value == selected
@@ -166,11 +171,16 @@ private fun <T> ChoiceRow(options: List<Pair<T, String>>, selected: T, onSelect:
                         if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.06f)
                         else Color.Transparent,
                     )
-                    .clickable { onSelect(value) }
-                    .padding(vertical = 10.dp),
+                    .selectable(selected = isSelected, role = Role.RadioButton) { onSelect(value) }
+                    .padding(horizontal = 4.dp, vertical = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(label, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    label,
+                    fontWeight = FontWeight.Medium,
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                )
             }
         }
     }

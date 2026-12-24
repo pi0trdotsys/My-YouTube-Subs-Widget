@@ -17,13 +17,13 @@
 
 The widget shows the number of subscribers without opening YouTube. The app asks YouTube for it about every 15 minutes and tells you when it has grown. You need the ID of the channel and your own key to the YouTube API; [here is where to get them](#channel-id-and-api-key).
 
-On the phone the app is called **My YouTube Subs**. The interface is in Polish, so names from the app are given here with a translation.
+On the phone the app is called **My YouTube Subs**. It speaks English and Polish.
 
 ## Screenshots
 
 | On the home screen | Ready-made styles |
 |---|---|
-| <img src="docs/home-screen.svg" width="200" alt="Phone with a red widget among the app icons: the YouTube logo, the number 1 247 893 and the word subscribers"> | <img src="docs/widget-presets.svg" width="480" alt="Four styles of the widget: YouTube Red, Dark Mode and Minimal White in the horizontal layout, Glass in the vertical one"> |
+| <img src="docs/home-screen.svg" width="200" alt="Phone with a red widget among the app icons: the YouTube logo, the number 1,247,893 and the word subscribers"> | <img src="docs/widget-presets.svg" width="480" alt="Four styles of the widget: YouTube Red, Dark Mode and Minimal White in the horizontal layout, Glass in the vertical one"> |
 
 The same widget in a larger size and in 2×1, where only the logo and the number stay:
 
@@ -31,7 +31,7 @@ The same widget in a larger size and in 2×1, where only the logo and the number
 
 A notification about a new subscriber:
 
-<img src="docs/notification.svg" width="560" alt="Notification in Polish: Nowy subskrybent! (new subscriber), your channel now has 1 247 894 subscribers">
+<img src="docs/notification.svg" width="560" alt="Notification: New subscriber! Your channel now has 1,247,894 subscribers">
 
 *These are drawings with a sample number, not photos of a phone.*
 
@@ -39,10 +39,11 @@ A notification about a new subscriber:
 
 - **Subscriber count on the home screen:** the widget starts at 2×1 and can be stretched in both directions. Even the smallest one keeps the logo and the number.
 - **Notifications about new subscribers:** each one says how many people have joined and what the total is now. You can turn them off.
-- **Checks in the background:** about every 15 minutes, also after the phone restarts, and at once when you tap **Odśwież teraz** (refresh now).
+- **Checks in the background:** about every 15 minutes, also after the phone restarts, and at once when you tap **Refresh now**.
 - **Four ready-made styles:** YouTube Red, Dark Mode, Minimal White and Glass.
 - **Your own look:** horizontal, vertical or compact layout, a solid, gradient or semi-transparent background, three colors, a larger number, and the word "subscribers" shown or hidden.
 - **Preview in the app:** every change shows at once on a drawing of a phone.
+- **English and Polish:** the app, the widget and the notifications follow the language of the phone, or the one you choose under **Language**.
 - **Updates from inside the app:** you see every change first, then the app downloads, checks and installs the new version.
 
 ## Getting started
@@ -52,14 +53,14 @@ A notification about a new subscriber:
 1. On a phone with Android 8 or newer, download the APK from the [latest release](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/releases/latest).
 2. Open the file. Android asks whether your browser may install apps; allow it and confirm.
 3. Open the app and allow notifications if Android asks about them.
-4. Under **Dane kanału** (channel data) enter the [channel ID and the API key](#channel-id-and-api-key), then tap **Zapisz i odśwież** (save and refresh). Until then the widget shows a sample number, 1 247 893.
-5. Tap **Dodaj widget do ekranu głównego** (add the widget to the home screen). If there is no such button, press and hold an empty spot on the home screen, open the widget list and find the app there.
+4. Under **Channel data** enter the [channel ID and the API key](#channel-id-and-api-key), then tap **Save and refresh**. Until then the widget shows a sample number, 1,247,893.
+5. Tap **Add the widget to the home screen**. If there is no such button, press and hold an empty spot on the home screen, open the widget list and find the app there.
 
 ### Update
 
 The app looks for a new version when you open it, at most every 6 hours. About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of changes and an **Update** button. A switch in the **Updates** section turns the notifications off. Before the update it lists every change since your version, including the versions you skipped. Then it downloads the APK, checks its SHA-256, package name, version and signature, and hands it to Android. The first time, Android asks whether My YouTube Subs may install apps. Your settings and the widget stay, and after the update the app shows once what is new.
 
-You can also check yourself under **Aktualizacje** (Updates) at the bottom of the screen, where the history of changes is kept.
+You can also check yourself under **Updates** at the bottom of the screen, where the history of changes is kept.
 
 Version 1.0.0 can't update itself. Install the new APK over the old one once.
 
@@ -85,7 +86,7 @@ If Gradle can't find the SDK, create `android/local.properties` with the line `s
 
 - The app compares the number from YouTube with the last one it saved. A notification comes only when the number has grown. The first reading and a change of channel don't give one.
 - Android allows such work in the background at most every 15 minutes and may delay it to save the battery. A notification comes with the next check, not at the moment somebody subscribes.
-- YouTube rounds the number down to three digits followed by zeros, so 12 345 subscribers appear as 12 300. Only channels with fewer than 1000 subscribers get an exact number and a notification about every single person.
+- YouTube rounds the number down to three digits followed by zeros, so 12,345 subscribers appear as 12,300. Only channels with fewer than 1000 subscribers get an exact number and a notification about every single person.
 - Without an internet connection the last number stays, and the app tries again later.
 
 ## Privacy
@@ -108,7 +109,7 @@ If Gradle can't find the SDK, create `android/local.properties` with the line `s
 |---|---|
 | [`android/`](android/README.md) | the app, with a description of the widget, the checks and the code |
 | `src/` | interactive web mockups of the widget, with a sample number |
-| `docs/` | the drawings shown above |
+| `docs/` | the drawings shown above, in English and (`*.pl.svg`) in Polish |
 | [`CHANGELOG.md`](CHANGELOG.md) | changes in every version, in Polish; the app shows the same text before and after an update |
 
 Tests of the app need neither a phone nor an API key, so they don't check the connection with YouTube:
@@ -133,7 +134,6 @@ They can also be edited in [Lovable](https://lovable.dev/projects/afbbc883-77a4-
 
 Active. Known limitations:
 
-- The interface is only in Polish.
 - The app doesn't say when the channel ID or the key is wrong. The number simply doesn't change, and at the beginning that is the sample one.
 - For channels with 1000 subscribers or more the number is rounded by YouTube.
 - The mockups in `src/` show only a sample number and don't connect to YouTube.

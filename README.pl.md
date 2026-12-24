@@ -17,21 +17,21 @@
 
 Widget pokazuje liczbę subskrybentów bez otwierania YouTube'a. Aplikacja pyta o nią YouTube co około 15 minut i daje znać, gdy wzrośnie. Potrzebujesz ID kanału i własnego klucza do API YouTube'a; [tutaj jest opis, skąd je wziąć](#id-kanału-i-klucz-api).
 
-W telefonie aplikacja nazywa się **My YouTube Subs** i jest po polsku.
+W telefonie aplikacja nazywa się **My YouTube Subs** i jest po polsku i po angielsku.
 
 ## Zrzuty ekranu
 
 | Na ekranie głównym | Gotowe style |
 |---|---|
-| <img src="docs/home-screen.svg" width="200" alt="Telefon z czerwonym widgetem między ikonami aplikacji: logo YouTube, liczba 1 247 893 i słowo subscribers"> | <img src="docs/widget-presets.svg" width="480" alt="Cztery style widgetu: YouTube Red, Dark Mode i Minimal White w układzie poziomym, Glass w pionowym"> |
+| <img src="docs/home-screen.pl.svg" width="200" alt="Telefon z czerwonym widgetem między ikonami aplikacji: logo YouTube, liczba 1 247 893 i słowo subskrybentów"> | <img src="docs/widget-presets.pl.svg" width="480" alt="Cztery style widgetu: YouTube Red, Dark Mode i Minimal White w układzie poziomym, Glass w pionowym"> |
 
 Ten sam widget w większym rozmiarze i w 2×1, gdzie zostają tylko logo i liczba:
 
-<img src="docs/widget-scaling.svg" width="620" alt="Większy widget z logo, liczbą i słowem subscribers, obok widget 2×1 z logo i liczbą">
+<img src="docs/widget-scaling.pl.svg" width="620" alt="Większy widget z logo, liczbą i słowem subskrybentów, obok widget 2×1 z logo i liczbą">
 
 Powiadomienie o nowym subskrybencie:
 
-<img src="docs/notification.svg" width="560" alt="Powiadomienie: Nowy subskrybent! Twój kanał ma teraz 1 247 894 subskrybentów">
+<img src="docs/notification.pl.svg" width="560" alt="Powiadomienie: Nowy subskrybent! Twój kanał ma teraz 1 247 894 subskrybentów">
 
 *To rysunki z przykładową liczbą, a nie zdjęcia ekranu telefonu.*
 
@@ -41,8 +41,9 @@ Powiadomienie o nowym subskrybencie:
 - **Powiadomienia o nowych subskrybentach:** każde mówi, ile osób przybyło i ile jest ich teraz razem. Można je wyłączyć.
 - **Sprawdzanie w tle:** co około 15 minut, także po ponownym uruchomieniu telefonu, a po dotknięciu **Odśwież teraz** od razu.
 - **Cztery gotowe style:** YouTube Red, Dark Mode, Minimal White i Glass.
-- **Własny wygląd:** układ poziomy, pionowy lub kompaktowy, tło jednolite, gradient lub półprzezroczyste, trzy kolory, większa liczba oraz słowo „subscribers” widoczne albo ukryte.
+- **Własny wygląd:** układ poziomy, pionowy lub kompaktowy, tło jednolite, gradient lub półprzezroczyste, trzy kolory, większa liczba oraz słowo „subskrybentów” widoczne albo ukryte.
 - **Podgląd w aplikacji:** każdą zmianę od razu widać na rysunku telefonu.
+- **Po polsku i po angielsku:** aplikacja, widget i powiadomienia mówią językiem telefonu albo tym, który wybierzesz w części **Język**.
 - **Aktualizacje z wnętrza aplikacji:** najpierw widzisz wszystkie zmiany, potem aplikacja pobiera, sprawdza i instaluje nową wersję.
 
 ## Jak zacząć
@@ -108,7 +109,7 @@ Jeśli Gradle nie znajduje SDK, utwórz plik `android/local.properties` z wiersz
 |---|---|
 | [`android/`](android/README.pl.md) | aplikacja, z opisem widgetu, sprawdzania i kodu |
 | `src/` | interaktywne makiety webowe widgetu, z przykładową liczbą |
-| `docs/` | rysunki pokazane wyżej |
+| `docs/` | rysunki pokazane wyżej, po angielsku i (`*.pl.svg`) po polsku |
 | [`CHANGELOG.md`](CHANGELOG.md) | zmiany w każdej wersji; ten sam tekst aplikacja pokazuje przed aktualizacją i po niej |
 
 Testy aplikacji nie potrzebują telefonu ani klucza API, więc nie sprawdzają połączenia z YouTube'em:
@@ -133,7 +134,6 @@ Można je też edytować w [Lovable](https://lovable.dev/projects/afbbc883-77a4-
 
 Aktywny. Znane ograniczenia:
 
-- Interfejs jest tylko po polsku.
 - Aplikacja nie mówi, że ID kanału albo klucz jest błędny. Liczba po prostu się nie zmienia, a na początku jest to liczba przykładowa.
 - Kanałom od 1000 subskrybentów YouTube zaokrągla liczbę.
 - Makiety w `src/` pokazują tylko przykładową liczbę i nie łączą się z YouTube'em.

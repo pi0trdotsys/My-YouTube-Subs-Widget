@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -71,6 +72,8 @@ const PRESETS: WidgetPreset[] = [
 ];
 
 export function WidgetCustomizer({ config, onChange, className }: WidgetCustomizerProps) {
+  const { tr } = useLanguage();
+
   function update<K extends keyof WidgetConfig>(key: K, value: WidgetConfig[K]) {
     onChange({ ...config, [key]: value });
   }
@@ -85,8 +88,8 @@ export function WidgetCustomizer({ config, onChange, className }: WidgetCustomiz
     <div className={cn("space-y-6", className)}>
       <Tabs defaultValue="presets" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="presets">Presety</TabsTrigger>
-          <TabsTrigger value="custom">Custom</TabsTrigger>
+          <TabsTrigger value="presets">{tr("presets")}</TabsTrigger>
+          <TabsTrigger value="custom">{tr("custom")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="presets" className="space-y-4 pt-2">
@@ -115,16 +118,16 @@ export function WidgetCustomizer({ config, onChange, className }: WidgetCustomiz
         <TabsContent value="custom" className="space-y-5 pt-2">
           {/* Layout */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium">Układ</Label>
+            <Label className="text-sm font-medium">{tr("layout")}</Label>
             <RadioGroup
               value={config.layout}
               onValueChange={(v) => update("layout", v as WidgetConfig["layout"])}
               className="grid grid-cols-3 gap-2"
             >
               {[
-                { value: "horizontal", label: "Poziomy" },
-                { value: "vertical", label: "Pionowy" },
-                { value: "compact", label: "Kompakt" },
+                { value: "horizontal", label: tr("layoutHorizontal") },
+                { value: "vertical", label: tr("layoutVertical") },
+                { value: "compact", label: tr("layoutCompact") },
               ].map((option) => (
                 <div key={option.value}>
                   <RadioGroupItem
@@ -145,16 +148,16 @@ export function WidgetCustomizer({ config, onChange, className }: WidgetCustomiz
 
           {/* Background type */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium">Tło</Label>
+            <Label className="text-sm font-medium">{tr("background")}</Label>
             <RadioGroup
               value={config.background}
               onValueChange={(v) => update("background", v as WidgetConfig["background"])}
               className="grid grid-cols-3 gap-2"
             >
               {[
-                { value: "solid", label: "Jednolite" },
-                { value: "gradient", label: "Gradient" },
-                { value: "glass", label: "Glass" },
+                { value: "solid", label: tr("backgroundSolid") },
+                { value: "gradient", label: tr("backgroundGradient") },
+                { value: "glass", label: tr("backgroundGlass") },
               ].map((option) => (
                 <div key={option.value}>
                   <RadioGroupItem
@@ -175,20 +178,20 @@ export function WidgetCustomizer({ config, onChange, className }: WidgetCustomiz
 
           {/* Colors */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium">Kolory</Label>
+            <Label className="text-sm font-medium">{tr("colors")}</Label>
             <div className="grid grid-cols-3 gap-3">
               <ColorInput
-                label="Tło"
+                label={tr("background")}
                 value={config.bgColor}
                 onChange={(v) => update("bgColor", v)}
               />
               <ColorInput
-                label="Tekst"
+                label={tr("colorText")}
                 value={config.textColor}
                 onChange={(v) => update("textColor", v)}
               />
               <ColorInput
-                label="Akcent"
+                label={tr("colorAccent")}
                 value={config.accentColor}
                 onChange={(v) => update("accentColor", v)}
               />
@@ -197,15 +200,15 @@ export function WidgetCustomizer({ config, onChange, className }: WidgetCustomiz
 
           {/* Toggles */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium">Opcje</Label>
+            <Label className="text-sm font-medium">{tr("options")}</Label>
             <div className="space-y-3 rounded-xl border p-4">
               <Toggle
-                label="Pokaż etykietę subscribers"
+                label={tr("showLabel")}
                 checked={config.showLabel}
                 onChange={(v) => update("showLabel", v)}
               />
               <Toggle
-                label="Większa liczba"
+                label={tr("largeNumber")}
                 checked={config.largeNumber}
                 onChange={(v) => update("largeNumber", v)}
               />
@@ -232,12 +235,14 @@ function ColorInput({
       <div className="flex items-center gap-2">
         <input
           type="color"
+          aria-label={label}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="h-9 w-9 cursor-pointer rounded-lg border bg-transparent p-0.5"
         />
         <input
           type="text"
+          aria-label={label}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="h-9 flex-1 rounded-md border bg-background px-2 text-xs font-mono"
@@ -257,9 +262,9 @@ function Toggle({
   onChange: (checked: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between gap-3">
       <Label className="text-sm">{label}</Label>
-      <Switch checked={checked} onCheckedChange={onChange} />
+      <Switch aria-label={label} checked={checked} onCheckedChange={onChange} />
     </div>
   );
 }

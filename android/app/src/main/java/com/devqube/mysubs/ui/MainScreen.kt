@@ -1,5 +1,6 @@
 package com.devqube.mysubs.ui
 
+import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.os.Build
@@ -25,6 +26,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,8 +37,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.devqube.mysubs.data.AppLanguage
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetPreset
+import com.devqube.mysubs.data.subscribersWord
+import com.devqube.mysubs.data.tr
 import com.devqube.mysubs.update.UpdateCard
 import com.devqube.mysubs.update.UpdateTexts
 import com.devqube.mysubs.widget.SubsWidgetReceiver
@@ -50,6 +55,7 @@ fun MainScreen(
     onSaveChannel: (channelId: String, apiKey: String, notify: Boolean) -> Unit,
     onRefreshNow: () -> Unit,
 ) {
+    val polish by AppLanguage.polish.collectAsState()
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -67,7 +73,10 @@ fun MainScreen(
                 textAlign = TextAlign.Center,
             )
             Text(
-                "Widget 2×1 na ekran główny. Skaluje się do 2×1 i powiadamia o nowych subskrybentach.",
+                tr(
+                    "Widget 2×1 na ekran główny. Skaluje się do 2×1 i powiadamia o nowych subskrybentach.",
+                    "A 2×1 widget for the home screen. It scales down to 2×1 and tells you about new subscribers.",
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                 textAlign = TextAlign.Center,
@@ -82,7 +91,7 @@ fun MainScreen(
         // Customizacja
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text("Customizacja", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                Text(tr("Customizacja", "Customize"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                 Customizer(config = config, onChange = onChange, onApplyPreset = onApplyPreset)
             }
         }
@@ -90,12 +99,39 @@ fun MainScreen(
         // Dane kanału
         ChannelSettings(config = config, onSaveChannel = onSaveChannel, onRefreshNow = onRefreshNow)
 
+        LanguageCard()
+
         // Aktualizacje aplikacji
         Card(modifier = Modifier.fillMaxWidth()) {
-            UpdateCard(Modifier.padding(20.dp), remember { UpdateTexts(true) })
+            UpdateCard(Modifier.padding(20.dp), remember(polish) { UpdateTexts(polish) })
         }
 
         StudioBadge()
+    }
+}
+
+/** Zmiana działa od razu, także w widgecie i powiadomieniach. */
+@Composable
+private fun LanguageCard() {
+    val context = LocalContext.current
+    var chosen by remember { mutableStateOf(AppLanguage.chosen(context)) }
+
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(tr("Język", "Language"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            ChoiceRow(
+                options = listOf(null to tr("Jak w systemie", "System default"), "pl" to "Polski", "en" to "English"),
+                selected = chosen,
+                onSelect = { tag ->
+                    if (tag != chosen) {
+                        chosen = tag
+                        AppLanguage.choose(context, tag)
+                        // Od Androida 13 ekran odświeża sam system.
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) (context as? Activity)?.recreate()
+                    }
+                },
+            )
+        }
     }
 }
 
@@ -116,7 +152,7 @@ private fun AddWidgetButton() {
         },
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Text("Dodaj widget do ekranu głównego")
+        Text(tr("Dodaj widget do ekranu głównego", "Add the widget to the home screen"))
     }
 }
 
@@ -139,9 +175,12 @@ private fun ChannelSettings(
 
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text("Dane kanału", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text(tr("Dane kanału", "Channel data"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Text(
-                "Podaj ID kanału YouTube oraz klucz API (YouTube Data API v3). Aplikacja co ~15 min sprawdza liczbę subskrybentów.",
+                tr(
+                    "Podaj ID kanału YouTube oraz klucz API (YouTube Data API v3). Aplikacja co ~15 min sprawdza liczbę subskrybentów.",
+                    "Enter the ID of the YouTube channel and an API key (YouTube Data API v3). The app checks the number of subscribers every ~15 min.",
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             )
@@ -149,10 +188,11 @@ private fun ChannelSettings(
             if (config.hasChannel) {
                 Text(
                     buildString {
-                        append(config.channelTitle.ifBlank { "Kanał" })
+                        append(config.channelTitle.ifBlank { tr("Kanał", "Channel") })
                         append(" — ")
                         append(formatCount(config.count))
-                        append(" subskrybentów")
+                        append(" ")
+                        append(subscribersWord(config.count))
                     },
                     fontWeight = FontWeight.Medium,
                 )
@@ -161,14 +201,14 @@ private fun ChannelSettings(
             OutlinedTextField(
                 value = channelId,
                 onValueChange = { channelId = it },
-                label = { Text("ID kanału (np. UC_x5XG1OV2P6uZZ5FSM9Ttw)") },
+                label = { Text(tr("ID kanału (np. UC_x5XG1OV2P6uZZ5FSM9Ttw)", "Channel ID (e.g. UC_x5XG1OV2P6uZZ5FSM9Ttw)")) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = apiKey,
                 onValueChange = { apiKey = it },
-                label = { Text("Klucz API") },
+                label = { Text(tr("Klucz API", "API key")) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -178,7 +218,7 @@ private fun ChannelSettings(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Powiadamiaj o nowych subskrybentach", modifier = Modifier.weight(1f))
+                Text(tr("Powiadamiaj o nowych subskrybentach", "Notify me about new subscribers"), modifier = Modifier.weight(1f))
                 Switch(checked = notify, onCheckedChange = { notify = it })
             }
 
@@ -187,13 +227,13 @@ private fun ChannelSettings(
                     onClick = { onSaveChannel(channelId, apiKey, notify) },
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Zapisz i odśwież")
+                    Text(tr("Zapisz i odśwież", "Save and refresh"))
                 }
                 OutlinedButton(
                     onClick = onRefreshNow,
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Odśwież teraz")
+                    Text(tr("Odśwież teraz", "Refresh now"))
                 }
             }
         }

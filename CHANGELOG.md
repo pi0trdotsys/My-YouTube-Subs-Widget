@@ -4,6 +4,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej. Nowa wersja to n
 
 ## 1.1.0
 
+- Aplikacja, widget i powiadomienia są po polsku i po angielsku. Język jest taki jak w telefonie, a w części „Język” możesz wybrać inny. Po polsku widget pokazuje teraz „subskrybentów” zamiast „subscribers”.
 - Aktualizacje z wnętrza aplikacji: nowa wersja z pełną listą zmian, pobierana, sprawdzana i instalowana na miejscu. Ustawienia i widget zostają.
 - Zmiany wprowadzone w aplikacji w trakcie odświeżania licznika już nie znikają.
 - Zmiana kanału nie daje już fałszywego powiadomienia „+N nowych subskrybentów”.

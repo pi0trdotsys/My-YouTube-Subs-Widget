@@ -2,7 +2,7 @@
 
 🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
-This folder contains the app. What it is for, how to install it, where to get the channel ID and the API key, and what the app connects to is described in the [main README](../README.md). Below is how the app works inside and a map of the code. The interface is in Polish, so names from the app come with a translation.
+This folder contains the app. What it is for, how to install it, where to get the channel ID and the API key, and what the app connects to is described in the [main README](../README.md). Below is how the app works inside and a map of the code.
 
 ## Widget
 
@@ -11,7 +11,7 @@ This folder contains the app. What it is for, how to install it, where to get th
 - Narrower than 170 dp or lower than 56 dp, the widget switches to the compact layout by itself: the logo and the number, whichever layout you chose. This is usually how it looks in 2×1.
 - The colors, the layout and the background are the same as in the mockups. The background is drawn as a bitmap with rounded corners (`widget/WidgetRendering.kt`), so that the corners are sharp on every version of Android.
 - "Glass" is a half-transparent color. A widget can't blur the wallpaper behind it.
-- Numbers are written the Polish way, with spaces: 1 247 893. Tapping the widget opens the app.
+- Numbers follow the language of the app: 1,247,893 in English, 1 247 893 in Polish. Tapping the widget opens the app.
 
 ## Checking the number of subscribers
 
@@ -26,7 +26,7 @@ After a change of channel the counting starts again: the first reading gives no 
 
 ## Settings
 
-Everything is on one screen: a preview, a button that adds the widget, `Customizacja` (the look: ready-made styles under `Presety`, your own under `Custom`), `Dane kanału` (channel data) and `Aktualizacje` (updates). The app keeps the settings in DataStore. Until you enter a channel ID and a key, the widget shows the sample number from the mockups.
+Everything is on one screen: a preview, a button that adds the widget, `Customize` (ready-made styles under `Presets`, your own under `Custom`), `Channel data`, `Language` and `Updates`. The app keeps the settings in DataStore. Until you enter a channel ID and a key, the widget shows the sample number from the mockups.
 
 ## Updates
 
@@ -55,12 +55,13 @@ Everything is in `app/src/main/java/com/devqube/mysubs/`.
 |---|---|
 | `MainActivity.kt` | starts the screen, asks for permission to show notifications |
 | `data/WidgetConfig.kt` | the settings and the ready-made styles, the same as in the mockups (`types.ts`, `PRESETS`) |
+| `MySubsApp.kt`, `data/AppLanguage.kt` | the language of the app, the widget and the notifications; every text is a pair `tr("po polsku", "in English")` |
 | `data/ConfigRepository.kt` | saving the settings and the last number |
 | `data/YouTubeRepository.kt` | questions to the YouTube Data API v3 |
 | `ui/` | the screen of the app, the phone drawing with the preview and the theme |
 | `widget/` | the widget, its background and the way numbers are written |
 | `work/` | checks in the background: `SubsSyncWorker.kt` does the work, `WorkScheduler.kt` plans it |
-| `notify/Notifications.kt` | notifications, on the channel `Nowi subskrybenci` (new subscribers) |
+| `notify/Notifications.kt` | notifications, on the channel `New subscribers` |
 | `update/` | updates from inside the app |
 
 Built with Android Gradle Plugin 8.13 and Kotlin 2.1. The mockups that the app follows are in [`../src/components/youtube-widget`](../src/components/youtube-widget).

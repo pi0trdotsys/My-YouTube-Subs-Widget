@@ -31,7 +31,7 @@ class YouTubeRepository(
                     }
                     val parsed = json.decodeFromString<ChannelListResponse>(body)
                     val item = parsed.items?.firstOrNull()
-                        ?: throw IOException("Nie znaleziono kanału o id=$channelId")
+                        ?: throw IOException(tr("Nie znaleziono kanału o id=$channelId", "No channel with id=$channelId"))
                     ChannelStats(
                         subscriberCount = item.statistics?.subscriberCount?.toLongOrNull() ?: 0L,
                         title = item.snippet?.title.orEmpty(),

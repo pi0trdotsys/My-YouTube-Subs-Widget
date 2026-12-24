@@ -1,3 +1,5 @@
+import type { Language } from "@/lib/i18n";
+import { useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 import type { WidgetConfig } from "./types";
 
@@ -6,8 +8,8 @@ interface YouTubeSubscriberWidgetProps {
   className?: string;
 }
 
-function formatCount(count: number): string {
-  return count.toLocaleString("pl-PL");
+function formatCount(count: number, language: Language): string {
+  return count.toLocaleString(language === "pl" ? "pl-PL" : "en-US");
 }
 
 function YouTubeLogo({ color }: { color: string }) {
@@ -28,6 +30,7 @@ function YouTubeLogo({ color }: { color: string }) {
 }
 
 export function YouTubeSubscriberWidget({ config, className }: YouTubeSubscriberWidgetProps) {
+  const { language, tr } = useLanguage();
   const { count, layout, showLabel, largeNumber, background, bgColor, textColor, accentColor } =
     config;
 
@@ -67,9 +70,13 @@ export function YouTubeSubscriberWidget({ config, className }: YouTubeSubscriber
                 largeNumber ? "text-4xl" : "text-3xl",
               )}
             >
-              {formatCount(count)}
+              {formatCount(count, language)}
             </span>
-            {showLabel && <span className="mt-1 text-sm font-medium opacity-80">subscribers</span>}
+            {showLabel && (
+              <span className="mt-1 text-sm font-medium opacity-80">
+                {tr("subscribers", count)}
+              </span>
+            )}
           </div>
         </div>
       )}
@@ -85,9 +92,11 @@ export function YouTubeSubscriberWidget({ config, className }: YouTubeSubscriber
               largeNumber ? "text-4xl" : "text-3xl",
             )}
           >
-            {formatCount(count)}
+            {formatCount(count, language)}
           </span>
-          {showLabel && <span className="text-xs font-medium opacity-80">subscribers</span>}
+          {showLabel && (
+            <span className="text-xs font-medium opacity-80">{tr("subscribers", count)}</span>
+          )}
         </div>
       )}
 
@@ -102,7 +111,7 @@ export function YouTubeSubscriberWidget({ config, className }: YouTubeSubscriber
               largeNumber ? "text-3xl" : "text-2xl",
             )}
           >
-            {formatCount(count)}
+            {formatCount(count, language)}
           </span>
         </div>
       )}
