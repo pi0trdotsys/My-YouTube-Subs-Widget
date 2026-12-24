@@ -38,6 +38,18 @@ data class WidgetConfig(
     val accentComposeColor: Color get() = Color(accentColorInt)
 
     val hasChannel: Boolean get() = channelId.isNotBlank() && apiKey.isNotBlank()
+
+    /** Ten sam kanał i licznik, wygląd wzięty z [other]. */
+    fun withLookOf(other: WidgetConfig): WidgetConfig = copy(
+        layout = other.layout,
+        showLabel = other.showLabel,
+        largeNumber = other.largeNumber,
+        background = other.background,
+        bgColor = other.bgColor,
+        textColor = other.textColor,
+        accentColor = other.accentColor,
+        usePreset = other.usePreset,
+    )
 }
 
 @Serializable

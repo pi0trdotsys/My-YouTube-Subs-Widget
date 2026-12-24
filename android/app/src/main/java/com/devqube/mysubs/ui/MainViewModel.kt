@@ -24,34 +24,26 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         initialValue = WidgetConfig(),
     )
 
+    /** Zapisuje sam wygląd: licznik i kanał mogły się zmienić, odkąd ekran je wczytał. */
     fun update(newConfig: WidgetConfig) {
-        viewModelScope.launch {
-            repo.save(newConfig)
-            SubsWidget().updateAll(getApplication())
-        }
+        viewModelScope.launch { save { it.withLookOf(newConfig) } }
     }
 
-    fun applyPreset(preset: WidgetPreset) {
-        val current = config.value
-        update(
-            current.copy(
-                layout = preset.config.layout,
-                showLabel = preset.config.showLabel,
-                largeNumber = preset.config.largeNumber,
-                background = preset.config.background,
-                bgColor = preset.config.bgColor,
-                textColor = preset.config.textColor,
-                accentColor = preset.config.accentColor,
-                usePreset = preset.id,
-            ),
-        )
-    }
+    fun applyPreset(preset: WidgetPreset) = update(preset.config)
 
     /** Zapisuje ustawienia kanału i od razu odpytuje API. */
     fun saveChannel(channelId: String, apiKey: String, notify: Boolean) {
-        update(config.value.copy(channelId = channelId.trim(), apiKey = apiKey.trim(), notifyOnNewSub = notify))
-        WorkScheduler.ensureScheduled(getApplication())
-        WorkScheduler.runOnce(getApplication())
+        viewModelScope.launch {
+            save { it.copy(channelId = channelId.trim(), apiKey = apiKey.trim(), notifyOnNewSub = notify) }
+            // Dopiero po zapisie, inaczej synchronizacja mogłaby jeszcze wczytać poprzedni kanał.
+            WorkScheduler.ensureScheduled(getApplication())
+            WorkScheduler.runOnce(getApplication())
+        }
+    }
+
+    private suspend fun save(change: (WidgetConfig) -> WidgetConfig) {
+        repo.update(change)
+        SubsWidget().updateAll(getApplication())
     }
 
     fun refreshNow() {
