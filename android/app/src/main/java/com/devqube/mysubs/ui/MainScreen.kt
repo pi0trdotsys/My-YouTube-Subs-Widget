@@ -91,7 +91,7 @@ fun MainScreen(
         // Customizacja
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(tr("Customizacja", "Customize"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                Text(tr("Wygląd", "Customize"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                 Customizer(config = config, onChange = onChange, onApplyPreset = onApplyPreset)
             }
         }

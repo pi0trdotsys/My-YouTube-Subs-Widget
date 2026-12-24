@@ -54,8 +54,8 @@ fun Customizer(
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         TabRow(selectedTabIndex = tab) {
-            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(tr("Presety", "Presets")) })
-            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Custom") })
+            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(tr("Gotowe style", "Presets")) })
+            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(tr("Własny styl", "Custom")) })
         }
 
         if (tab == 0) {
