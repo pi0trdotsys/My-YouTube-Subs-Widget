@@ -1,0 +1,18 @@
+# Zmiany
+
+Te same opisy pokazuje aplikacja przed aktualizacją i po niej. Nowa wersja to nowa sekcja na górze, pisana językiem użytkownika.
+
+## 1.1.0
+
+- Aktualizacje z wnętrza aplikacji: nowa wersja z pełną listą zmian, pobierana, sprawdzana i instalowana na miejscu. Ustawienia i widget zostają.
+- Zmiany wprowadzone w aplikacji w trakcie odświeżania licznika już nie znikają.
+- Zmiana kanału nie daje już fałszywego powiadomienia „+N nowych subskrybentów”.
+- Po zapisaniu kanału od razu odświeża się nowy kanał, a nie poprzedni.
+
+## 1.0.0 (2026-07-30)
+
+Pierwsze wydanie natywnej aplikacji na Androida.
+
+- Widget na ekran główny, skalowany do 2×1. Nawet najmniejszy pokazuje logo YouTube i liczbę subskrybentów.
+- Powiadomienia o nowych subskrybentach, sprawdzane co około 15 minut.
+- Gotowe style i własny wygląd: układ poziomy, pionowy lub kompaktowy, tło jednolite, gradient lub szkło, kolory.

@@ -61,6 +61,15 @@ Ważne ograniczenia platformy / API:
   więc precyzja „co do jednego subskrybenta” działa realnie tylko dla małych kanałów.
   Aplikacja powiadamia o wykrytym przyroście (np. „+1” lub „+N nowych subskrybentów”).
 
+## Aktualizacje
+
+Po otwarciu, najwyżej co 6 godzin, aplikacja czyta publiczną listę wydań tego repozytorium. Gdy jest nowsza wersja,
+pokazuje wszystkie zmiany od zainstalowanej, pobiera APK, sprawdza rozmiar, SHA-256, pakiet, wersję i podpis, a potem
+przekazuje go instalatorowi Androida (`update/`). Nie wysyła przy tym żadnych danych o kanale ani klucza API.
+
+Opisy zmian pochodzą z [`CHANGELOG.md`](../CHANGELOG.md): przed wydaniem dopisz tam sekcję nowej wersji i podnieś
+`versionName` oraz `versionCode` w `app/build.gradle.kts`.
+
 ## Konfiguracja danych kanału
 
 W aplikacji (sekcja „Dane kanału”) podaj:
@@ -90,5 +99,6 @@ app/src/main/java/com/devqube/mysubs/
 ├─ work/
 │  ├─ SubsSyncWorker.kt       # odpytywanie + wykrywanie przyrostu + powiadomienie
 │  └─ WorkScheduler.kt
-└─ notify/Notifications.kt
+├─ notify/Notifications.kt
+└─ update/                    # aktualizacje z wnętrza aplikacji (wydania na GitHubie)
 ```

@@ -37,6 +37,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetPreset
+import com.devqube.mysubs.update.UpdateCard
+import com.devqube.mysubs.update.UpdateTexts
 import com.devqube.mysubs.widget.SubsWidgetReceiver
 import com.devqube.mysubs.widget.formatCount
 
@@ -87,6 +89,11 @@ fun MainScreen(
 
         // Dane kanału
         ChannelSettings(config = config, onSaveChannel = onSaveChannel, onRefreshNow = onRefreshNow)
+
+        // Aktualizacje aplikacji
+        Card(modifier = Modifier.fillMaxWidth()) {
+            UpdateCard(Modifier.padding(20.dp), remember { UpdateTexts(true) })
+        }
     }
 }
 

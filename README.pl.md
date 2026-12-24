@@ -43,6 +43,7 @@ Powiadomienie o każdym nowym subskrybencie:
 - Customizacja: układy poziomy/pionowy oraz tła jednolite, gradient lub glass.
 - Powiadomienie o każdym nowym subskrybencie.
 - Odpytywanie w tle co ~15 min.
+- Aktualizacje z wnętrza aplikacji na Androida, zawsze z pełną listą zmian, także z pominiętych wersji.
 
 ## Stos technologiczny
 
