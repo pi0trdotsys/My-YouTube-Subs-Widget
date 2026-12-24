@@ -11,12 +11,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.devqube.mysubs.notify.Notifications
 import com.devqube.mysubs.ui.MainScreen
 import com.devqube.mysubs.ui.MainViewModel
 import com.devqube.mysubs.ui.theme.MyYouTubeSubsTheme
+import com.devqube.mysubs.update.AppUpdater
+import com.devqube.mysubs.update.UpdateHost
+import com.devqube.mysubs.update.UpdateTexts
 import com.devqube.mysubs.work.WorkScheduler
 
 class MainActivity : ComponentActivity() {
@@ -30,6 +34,7 @@ class MainActivity : ComponentActivity() {
 
         Notifications.ensureChannel(this)
         WorkScheduler.ensureScheduled(this)
+        AppUpdater.start(application)
         maybeRequestNotificationPermission()
 
         setContent {
@@ -44,6 +49,7 @@ class MainActivity : ComponentActivity() {
                         onSaveChannel = vm::saveChannel,
                         onRefreshNow = vm::refreshNow,
                     )
+                    UpdateHost(remember { UpdateTexts(true) })
                 }
             }
         }

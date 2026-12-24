@@ -22,8 +22,8 @@ android {
         applicationId = "com.devqube.mysubs"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     signingConfigs {
@@ -96,6 +96,7 @@ dependencies {
     implementation(libs.okhttp)
 
     testImplementation(libs.junit)
+    testImplementation(libs.json)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.work.testing)
 }

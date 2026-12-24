@@ -43,6 +43,7 @@ A notification for every new subscriber:
 - Customisation: horizontal/vertical layouts and solid, gradient or glass backgrounds.
 - A notification for every new subscriber.
 - Background polling about every 15 minutes.
+- Updates from inside the Android app, always with the full list of changes, including those of skipped versions.
 
 ## Tech stack
 
