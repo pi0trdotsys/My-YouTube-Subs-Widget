@@ -27,6 +27,12 @@ cd android
 APK: `app/build/outputs/apk/debug/app-debug.apk`. Wymaga zainstalowanego Android SDK
 (ścieżka w `local.properties` → `sdk.dir`).
 
+Testy synchronizacji (Robolectric, bez telefonu i bez klucza API):
+
+```bash
+./gradlew :app:testDebugUnitTest
+```
+
 ## Widget 2×1 i skalowanie
 
 - Zdefiniowany w `res/xml/subs_widget_info.xml`: `targetCellWidth=2`, `targetCellHeight=1`,
@@ -44,7 +50,9 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`. Wymaga zainstalowanego Android
 
 `work/SubsSyncWorker.kt` cyklicznie pobiera `statistics.subscriberCount` z YouTube Data API v3,
 porównuje z ostatnią znaną wartością i przy przyroście wyświetla powiadomienie
-(`notify/Notifications.kt`) oraz odświeża widget.
+(`notify/Notifications.kt`) oraz odświeża widget. Zapisuje przy tym tylko licznik i nazwę kanału,
+więc zmiany wprowadzone w aplikacji w trakcie pobierania zostają. Po zmianie kanału liczenie
+zaczyna się od nowa: pierwszy pomiar nie daje powiadomienia.
 
 Ważne ograniczenia platformy / API:
 - **WorkManager wymusza minimalny odstęp 15 minut** dla pracy cyklicznej — powiadomienie
