@@ -21,19 +21,23 @@ W telefonie aplikacja nazywa się **My YouTube Subs** i jest po polsku i po angi
 
 ## Zrzuty ekranu
 
-| Na ekranie głównym | Gotowe style |
+| Podgląd w aplikacji | W ciemnym motywie |
 |---|---|
-| <img src="docs/home-screen.pl.svg" width="200" alt="Telefon z czerwonym widgetem między ikonami aplikacji: logo YouTube, liczba 1 247 893 i słowo subskrybentów"> | <img src="docs/widget-presets.pl.svg" width="480" alt="Cztery style widgetu: YouTube Red, Dark Mode i Minimal White w układzie poziomym, Glass w pionowym"> |
+| <img src="docs/screenshots/pl/app.png" width="270" alt="Aplikacja: rysunek telefonu z czerwonym widgetem, logo YouTube, liczba 1 247 893 i słowo subskrybentów"> | <img src="docs/screenshots/pl/app-dark.png" width="270" alt="Ten sam ekran w ciemnym motywie"> |
 
-Ten sam widget w większym rozmiarze i w 2×1, gdzie zostają tylko logo i liczba:
+Cztery gotowe style widgetu na ekranie głównym, tutaj w rozmiarze 4×2:
 
-<img src="docs/widget-scaling.pl.svg" width="620" alt="Większy widget z logo, liczbą i słowem subskrybentów, obok widget 2×1 z logo i liczbą">
+| YouTube Red | Dark Mode |
+|---|---|
+| <img src="docs/screenshots/pl/widget-red.png" width="380" alt="Czerwony widget z logo YouTube, liczbą 1 247 893 i słowem subskrybentów"> | <img src="docs/screenshots/pl/widget-dark.png" width="380" alt="Czarny widget z czerwonym logo"> |
+| **Minimal White** | **Glass** |
+| <img src="docs/screenshots/pl/widget-white.png" width="380" alt="Biały widget z czerwonym logo i ciemnym tekstem"> | <img src="docs/screenshots/pl/widget-glass.png" width="380" alt="Półprzezroczysty widget z logo nad liczbą"> |
 
 Powiadomienie o nowym subskrybencie:
 
-<img src="docs/notification.pl.svg" width="560" alt="Powiadomienie: Nowy subskrybent! Twój kanał ma teraz 1 247 894 subskrybentów">
+<img src="docs/screenshots/pl/notification.png" width="480" alt="Powiadomienie: Nowy subskrybent! Pixel Kitchen ma teraz 84 214 subskrybentów">
 
-*To rysunki z przykładową liczbą, a nie zdjęcia ekranu telefonu.*
+Kanał i liczby są zmyślone.
 
 ## Funkcje
 
@@ -109,7 +113,7 @@ Jeśli Gradle nie znajduje SDK, utwórz plik `android/local.properties` z wiersz
 |---|---|
 | [`android/`](android/README.pl.md) | aplikacja, z opisem widgetu, sprawdzania i kodu |
 | `src/` | interaktywne makiety webowe widgetu, z przykładową liczbą |
-| `docs/` | rysunki pokazane wyżej, po angielsku i (`*.pl.svg`) po polsku |
+| `docs/screenshots/` | obrazy pokazane wyżej, po angielsku (`en`) i po polsku (`pl`) |
 | [`CHANGELOG.md`](CHANGELOG.md) | zmiany w każdej wersji; ten sam tekst aplikacja pokazuje przed aktualizacją i po niej |
 
 Testy aplikacji nie potrzebują telefonu ani klucza API, więc nie sprawdzają połączenia z YouTube'em:

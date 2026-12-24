@@ -21,19 +21,23 @@ On the phone the app is called **My YouTube Subs**. It speaks English and Polish
 
 ## Screenshots
 
-| On the home screen | Ready-made styles |
+| Preview in the app | In dark mode |
 |---|---|
-| <img src="docs/home-screen.svg" width="200" alt="Phone with a red widget among the app icons: the YouTube logo, the number 1,247,893 and the word subscribers"> | <img src="docs/widget-presets.svg" width="480" alt="Four styles of the widget: YouTube Red, Dark Mode and Minimal White in the horizontal layout, Glass in the vertical one"> |
+| <img src="docs/screenshots/en/app.png" width="270" alt="The app: a drawing of a phone with the red widget, the YouTube logo, the number 1,247,893 and the word subscribers"> | <img src="docs/screenshots/en/app-dark.png" width="270" alt="The same screen in dark mode"> |
 
-The same widget in a larger size and in 2×1, where only the logo and the number stay:
+Four ready-made styles of the widget on the home screen, here in size 4×2:
 
-<img src="docs/widget-scaling.svg" width="620" alt="The larger widget with the logo, the number and the word subscribers, next to the 2×1 widget with the logo and the number">
+| YouTube Red | Dark Mode |
+|---|---|
+| <img src="docs/screenshots/en/widget-red.png" width="380" alt="Red widget with the YouTube logo, the number 1,247,893 and the word subscribers"> | <img src="docs/screenshots/en/widget-dark.png" width="380" alt="Black widget with a red logo"> |
+| **Minimal White** | **Glass** |
+| <img src="docs/screenshots/en/widget-white.png" width="380" alt="White widget with a red logo and dark text"> | <img src="docs/screenshots/en/widget-glass.png" width="380" alt="Half-transparent widget with the logo above the number"> |
 
 A notification about a new subscriber:
 
-<img src="docs/notification.svg" width="560" alt="Notification: New subscriber! Your channel now has 1,247,894 subscribers">
+<img src="docs/screenshots/en/notification.png" width="480" alt="Notification: New subscriber! Pixel Kitchen now has 84,214 subscribers">
 
-*These are drawings with a sample number, not photos of a phone.*
+The channel and the numbers are made up.
 
 ## Features
 
@@ -109,8 +113,8 @@ If Gradle can't find the SDK, create `android/local.properties` with the line `s
 |---|---|
 | [`android/`](android/README.md) | the app, with a description of the widget, the checks and the code |
 | `src/` | interactive web mockups of the widget, with a sample number |
-| `docs/` | the drawings shown above, in English and (`*.pl.svg`) in Polish |
-| [`CHANGELOG.md`](CHANGELOG.md) | changes in every version, in Polish; the app shows the same text before and after an update |
+| `docs/screenshots/` | the pictures shown above, in English (`en`) and in Polish (`pl`) |
+| [`CHANGELOG.md`](CHANGELOG.md) | changes in every version, in Polish and since 1.1.0 also in English; the app shows the same text before and after an update |
 
 Tests of the app need neither a phone nor an API key, so they don't check the connection with YouTube:
 

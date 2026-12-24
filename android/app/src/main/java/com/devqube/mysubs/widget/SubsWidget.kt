@@ -2,10 +2,14 @@ package com.devqube.mysubs.widget
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.util.TypedValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
@@ -80,7 +84,13 @@ private fun WidgetBody(config: WidgetConfig) {
 
     // Poniżej tego progu (rozmiar ~2×1) wymuszamy tryb kompaktowy.
     val forceCompact = size.width < 170.dp || size.height < 56.dp
-    val layout = if (forceCompact) WidgetLayout.COMPACT else config.layout
+    // Logo, liczba i podpis jedno pod drugim nie mieszczą się w jednym rzędzie ekranu: wtedy stoją obok siebie.
+    val tooLowForVertical = size.height < 72.dp + 56.dp * context.resources.configuration.fontScale
+    val layout = when {
+        forceCompact -> WidgetLayout.COMPACT
+        config.layout == WidgetLayout.VERTICAL && tooLowForVertical -> WidgetLayout.HORIZONTAL
+        else -> config.layout
+    }
 
     val textColor = ColorProvider(config.textComposeColor)
     val accentFilter = ColorFilter.tint(ColorProvider(config.accentComposeColor))
@@ -99,17 +109,21 @@ private fun WidgetBody(config: WidgetConfig) {
         )
 
         when (layout) {
-            WidgetLayout.HORIZONTAL -> Row(
-                modifier = GlanceModifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Logo(accentFilter, if (config.largeNumber) 44.dp else 36.dp)
-                Spacer(GlanceModifier.width(12.dp))
-                Column(verticalAlignment = Alignment.CenterVertically) {
-                    Count(config.count, textColor, if (config.largeNumber) 34.sp else 28.sp)
-                    if (config.showLabel) {
-                        Spacer(GlanceModifier.height(2.dp))
-                        Label(config.count, textColor)
+            WidgetLayout.HORIZONTAL -> {
+                val logo = if (config.largeNumber) 44.dp else 36.dp
+                val room = size.width - 32.dp - 12.dp - logo
+                Row(
+                    modifier = GlanceModifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Logo(accentFilter, logo)
+                    Spacer(GlanceModifier.width(12.dp))
+                    Column(verticalAlignment = Alignment.CenterVertically) {
+                        Count(config.count, textColor, if (config.largeNumber) 34 else 28, room)
+                        if (config.showLabel) {
+                            Spacer(GlanceModifier.height(2.dp))
+                            Label(config.count, textColor, room)
+                        }
                     }
                 }
             }
@@ -121,10 +135,10 @@ private fun WidgetBody(config: WidgetConfig) {
             ) {
                 Logo(accentFilter, if (config.largeNumber) 40.dp else 32.dp)
                 Spacer(GlanceModifier.height(6.dp))
-                Count(config.count, textColor, if (config.largeNumber) 34.sp else 28.sp, TextAlign.Center)
+                Count(config.count, textColor, if (config.largeNumber) 34 else 28, size.width - 24.dp, TextAlign.Center)
                 if (config.showLabel) {
                     Spacer(GlanceModifier.height(2.dp))
-                    Label(config.count, textColor)
+                    Label(config.count, textColor, size.width - 24.dp)
                 }
             }
 
@@ -135,7 +149,7 @@ private fun WidgetBody(config: WidgetConfig) {
             ) {
                 Logo(accentFilter, if (config.largeNumber) 30.dp else 26.dp)
                 Spacer(GlanceModifier.width(10.dp))
-                Count(config.count, textColor, if (config.largeNumber) 26.sp else 22.sp)
+                Count(config.count, textColor, if (config.largeNumber) 26 else 22, size.width - 28.dp - 10.dp - if (config.largeNumber) 30.dp else 26.dp)
             }
         }
     }
@@ -155,14 +169,17 @@ private fun Logo(filter: ColorFilter, dimension: androidx.compose.ui.unit.Dp) {
 private fun Count(
     count: Long,
     color: ColorProvider,
-    fontSize: androidx.compose.ui.unit.TextUnit,
+    largest: Int,
+    room: Dp,
     align: TextAlign = TextAlign.Start,
 ) {
+    // Liczba to cały sens widgetu, więc w wąskim rozmiarze maleje, zamiast kończyć się wielokropkiem.
+    val text = formatCount(count)
     Text(
-        text = formatCount(count),
+        text = text,
         style = TextStyle(
             color = color,
-            fontSize = fontSize,
+            fontSize = fittingSize(largest, room, text).sp,
             fontWeight = FontWeight.Bold,
             textAlign = align,
         ),
@@ -171,10 +188,26 @@ private fun Count(
 }
 
 @Composable
-private fun Label(count: Long, color: ColorProvider) {
+private fun Label(count: Long, color: ColorProvider, room: Dp) {
+    val text = subscribersWord(count)
     Text(
-        text = subscribersWord(count),
-        style = TextStyle(color = color, fontSize = 12.sp, fontWeight = FontWeight.Medium),
+        text = text,
+        style = TextStyle(color = color, fontSize = fittingSize(12, room, text).sp, fontWeight = FontWeight.Medium),
         maxLines = 1,
     )
 }
+
+/** Rozmiar w sp, przy którym [text] mieści się w [room] także z większą czcionką ustawioną w telefonie. */
+@Composable
+private fun fittingSize(largest: Int, room: Dp, text: String): Int {
+    val metrics = LocalContext.current.resources.displayMetrics
+    val paint = Paint().apply { typeface = Typeface.DEFAULT_BOLD }
+    return fittingSize(largest, room.value * metrics.density) { sp ->
+        paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp.toFloat(), metrics)
+        paint.measureText(text)
+    }
+}
+
+/** Największy rozmiar od [largest] w dół, przy którym tekst mieści się w [room] z małym zapasem; nie mniej niż 8. */
+internal fun fittingSize(largest: Int, room: Float, widthAt: (Int) -> Float): Int =
+    (largest downTo 8).firstOrNull { widthAt(it) * 1.04f <= room } ?: 8
