@@ -12,29 +12,32 @@ import java.util.concurrent.TimeUnit
 data class ChannelStats(val subscriberCount: Long, val title: String)
 
 /** Powód, dla którego nie ma liczby subskrybentów, opisany tak, żeby było wiadomo, co poprawić. */
-enum class SyncProblem(private val pl: String, private val en: String) {
-    KEY(
-        "YouTube nie przyjął klucza API. Sprawdź, czy jest wpisany w całości i czy w Google Cloud włączono YouTube Data API v3.",
-        "YouTube did not accept the API key. Check that it is complete and that YouTube Data API v3 is on in Google Cloud.",
-    ),
-    CHANNEL(
-        "YouTube nie zna kanału o tym ID. Powinno zaczynać się od „UC”.",
-        "YouTube knows no channel with this ID. It should start with “UC”.",
-    ),
-    HIDDEN(
-        "Ten kanał ukrywa liczbę subskrybentów.",
-        "This channel hides its number of subscribers.",
-    ),
-    LIMIT(
-        "Dzienny limit zapytań tego klucza się skończył. Liczba odświeży się jutro.",
-        "This key has used up its daily limit. The number will refresh tomorrow.",
-    ),
-    CONNECTION(
-        "Nie udało się połączyć z YouTube. Aplikacja spróbuje ponownie.",
-        "Could not reach YouTube. The app will try again.",
-    );
+enum class SyncProblem {
+    KEY, CHANNEL, HIDDEN, LIMIT, CONNECTION;
 
-    val text: String get() = tr(pl, en)
+    val text: String
+        get() = when (this) {
+            KEY -> tr(
+                "YouTube nie przyjął klucza API. Sprawdź, czy jest wpisany w całości i czy w Google Cloud włączono YouTube Data API v3.",
+                "YouTube did not accept the API key. Check that it is complete and that YouTube Data API v3 is on in Google Cloud.",
+            )
+            CHANNEL -> tr(
+                "YouTube nie zna kanału o tym ID. Powinno zaczynać się od „UC”.",
+                "YouTube knows no channel with this ID. It should start with “UC”.",
+            )
+            HIDDEN -> tr(
+                "Ten kanał ukrywa liczbę subskrybentów.",
+                "This channel hides its number of subscribers.",
+            )
+            LIMIT -> tr(
+                "Dzienny limit zapytań tego klucza się skończył. Liczba odświeży się jutro.",
+                "This key has used up its daily limit. The number will refresh tomorrow.",
+            )
+            CONNECTION -> tr(
+                "Nie udało się połączyć z YouTube. Aplikacja spróbuje ponownie.",
+                "Could not reach YouTube. The app will try again.",
+            )
+        }
 }
 
 class SyncException(val problem: SyncProblem, message: String) : IOException(message)
