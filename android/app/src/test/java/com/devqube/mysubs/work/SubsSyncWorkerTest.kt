@@ -11,16 +11,20 @@ import androidx.work.WorkerParameters
 import androidx.work.testing.TestListenableWorkerBuilder
 import com.devqube.mysubs.data.AppLanguage
 import com.devqube.mysubs.data.ConfigRepository
+import com.devqube.mysubs.data.SyncProblem
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetLayout
 import com.devqube.mysubs.data.YouTubeRepository
 import com.devqube.mysubs.data.appDataStore
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
+import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -102,20 +106,59 @@ class SubsSyncWorkerTest {
         assertEquals(emptyList<String>(), shownTitles())
     }
 
+    @Test
+    fun aRefusedKeyIsExplainedAndNoNumberIsMadeUp() = runBlocking {
+        assertNull("przed pierwszym pomiarem nie ma liczby", repo.countFlow.first())
+        val refused = """{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT"}}"""
+        assertEquals("ponawianie nie naprawi klucza", ListenableWorker.Result.success(), run(answer(400, refused)))
+        assertEquals(SyncProblem.KEY, repo.problemFlow.first())
+        assertNull(repo.countFlow.first())
+
+        repo.update { it.copy(apiKey = "poprawiony") }
+        assertNull("o nowym kluczu jeszcze nic nie wiadomo", repo.problemFlow.first())
+        sync(subscribers = 100)
+        assertEquals(100L, repo.countFlow.first())
+        assertNull(repo.problemFlow.first())
+    }
+
+    @Test
+    fun everyReasonIsToldApart() = runBlocking {
+        fun hidden(value: Boolean) = """{"items":[{"statistics":{"hiddenSubscriberCount":$value,"subscriberCount":"0"},"snippet":{"title":"Kanał"}}]}"""
+        run(answer(200, """{"pageInfo":{"totalResults":0}}"""))
+        assertEquals(SyncProblem.CHANNEL, repo.problemFlow.first())
+        run(answer(200, hidden(true)))
+        assertEquals(SyncProblem.HIDDEN, repo.problemFlow.first())
+        run(answer(403, """{"error":{"errors":[{"reason":"quotaExceeded"}]}}"""))
+        assertEquals(SyncProblem.LIMIT, repo.problemFlow.first())
+        run(answer(403, """{"error":{"errors":[{"reason":"accessNotConfigured"}]}}"""))
+        assertEquals(SyncProblem.KEY, repo.problemFlow.first())
+        assertEquals("awarię YouTube warto ponowić", ListenableWorker.Result.retry(), run(answer(503, "")))
+        assertEquals(SyncProblem.CONNECTION, repo.problemFlow.first())
+        run(answer(200, hidden(false)))
+        assertEquals("kanał bez subskrybentów to nie błąd", 0L, repo.countFlow.first())
+    }
+
     /** Jedna synchronizacja z podstawioną odpowiedzią YouTube; [meanwhile] dzieje się w trakcie pobierania. */
     private suspend fun sync(subscribers: Long, meanwhile: suspend () -> Unit = {}) {
-        val youTube = OkHttpClient.Builder().addInterceptor { chain ->
+        val result = run { request ->
             runBlocking { meanwhile() }
-            val channel = chain.request().url.queryParameter("id")
+            val channel = request.url.queryParameter("id")
+            200 to """{"items":[{"statistics":{"subscriberCount":"$subscribers"},"snippet":{"title":"Kanał $channel"}}]}"""
+        }
+        assertEquals(ListenableWorker.Result.success(), result)
+    }
+
+    private fun answer(code: Int, body: String): (Request) -> Pair<Int, String> = { code to body }
+
+    private suspend fun run(youTubeAnswers: (Request) -> Pair<Int, String>): ListenableWorker.Result {
+        val youTube = OkHttpClient.Builder().addInterceptor { chain ->
+            val (code, body) = youTubeAnswers(chain.request())
             Response.Builder()
                 .request(chain.request())
                 .protocol(Protocol.HTTP_1_1)
-                .code(200)
-                .message("OK")
-                .body(
-                    """{"items":[{"statistics":{"subscriberCount":"$subscribers"},"snippet":{"title":"Kanał $channel"}}]}"""
-                        .toResponseBody(),
-                )
+                .code(code)
+                .message("-")
+                .body(body.toResponseBody())
                 .build()
         }.build()
         val worker = TestListenableWorkerBuilder<SubsSyncWorker>(context)
@@ -124,7 +167,7 @@ class SubsSyncWorkerTest {
                     SubsSyncWorker(appContext, workerParameters, YouTubeRepository(youTube))
             })
             .build()
-        assertEquals(ListenableWorker.Result.success(), worker.doWork())
+        return worker.doWork()
     }
 
     private fun shownTitles(): List<String> =

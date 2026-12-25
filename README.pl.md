@@ -57,7 +57,7 @@ Kanał i liczby są zmyślone.
 1. Na telefonie z Androidem 8 lub nowszym pobierz plik APK z [najnowszego wydania](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/releases/latest).
 2. Otwórz plik. Android zapyta, czy przeglądarka może instalować aplikacje; zezwól i potwierdź.
 3. Otwórz aplikację i zezwól na powiadomienia, jeśli Android o nie zapyta.
-4. W części **Dane kanału** wpisz [ID kanału i klucz API](#id-kanału-i-klucz-api), potem dotknij **Zapisz i odśwież**. Do tego czasu widget pokazuje przykładową liczbę 1 247 893.
+4. W części **Dane kanału** wpisz [ID kanału i klucz API](#id-kanału-i-klucz-api), potem dotknij **Zapisz i odśwież**. Dopóki YouTube nie poda liczby, widget pokazuje „—”. Jeśli liczba się nie pojawi, powód jest w tym samym miejscu w aplikacji.
 5. Dotknij **Dodaj widget do ekranu głównego**. Jeśli nie ma takiego przycisku, przytrzymaj puste miejsce na ekranie głównym, otwórz listę widgetów i znajdź na niej aplikację.
 
 ### Aktualizacja

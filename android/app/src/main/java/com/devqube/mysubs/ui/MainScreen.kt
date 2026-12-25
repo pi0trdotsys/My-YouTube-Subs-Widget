@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.devqube.mysubs.data.AppLanguage
+import com.devqube.mysubs.data.SyncProblem
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetPreset
 import com.devqube.mysubs.data.subscribersWord
@@ -50,6 +51,8 @@ import com.devqube.mysubs.widget.formatCount
 @Composable
 fun MainScreen(
     config: WidgetConfig,
+    count: Long?,
+    problem: SyncProblem?,
     onChange: (WidgetConfig) -> Unit,
     onApplyPreset: (WidgetPreset) -> Unit,
     onSaveChannel: (channelId: String, apiKey: String, notify: Boolean) -> Unit,
@@ -97,7 +100,7 @@ fun MainScreen(
         }
 
         // Dane kanału
-        ChannelSettings(config = config, onSaveChannel = onSaveChannel, onRefreshNow = onRefreshNow)
+        ChannelSettings(config = config, count = count, problem = problem, onSaveChannel = onSaveChannel, onRefreshNow = onRefreshNow)
 
         LanguageCard()
 
@@ -159,6 +162,8 @@ private fun AddWidgetButton() {
 @Composable
 private fun ChannelSettings(
     config: WidgetConfig,
+    count: Long?,
+    problem: SyncProblem?,
     onSaveChannel: (String, String, Boolean) -> Unit,
     onRefreshNow: () -> Unit,
 ) {
@@ -190,12 +195,17 @@ private fun ChannelSettings(
                     buildString {
                         append(config.channelTitle.ifBlank { tr("Kanał", "Channel") })
                         append(" — ")
-                        append(formatCount(config.count))
-                        append(" ")
-                        append(subscribersWord(config.count))
+                        if (count == null) {
+                            append(tr("nie ma jeszcze liczby subskrybentów", "no number of subscribers yet"))
+                        } else {
+                            append(formatCount(count))
+                            append(" ")
+                            append(subscribersWord(count))
+                        }
                     },
                     fontWeight = FontWeight.Medium,
                 )
+                problem?.let { Text(it.text, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
             }
 
             OutlinedTextField(

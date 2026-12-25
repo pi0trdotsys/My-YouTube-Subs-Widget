@@ -48,8 +48,12 @@ class MainActivity : ComponentActivity() {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val vm: MainViewModel = viewModel()
                     val config by vm.config.collectAsState()
+                    val count by vm.count.collectAsState()
+                    val problem by vm.problem.collectAsState()
                     MainScreen(
                         config = config,
+                        count = count,
+                        problem = problem,
                         onChange = vm::update,
                         onApplyPreset = vm::applyPreset,
                         onSaveChannel = vm::saveChannel,
