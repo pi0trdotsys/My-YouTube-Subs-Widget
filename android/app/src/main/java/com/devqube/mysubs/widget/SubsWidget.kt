@@ -47,6 +47,8 @@ import com.devqube.mysubs.data.ConfigRepository
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetLayout
 import com.devqube.mysubs.data.subscribersWord
+import com.devqube.mysubs.data.tr
+import kotlinx.coroutines.flow.first
 
 /**
  * Widget ekranu głównego oparty na Glance. Skaluje się swobodnie; przy najmniejszym
@@ -61,18 +63,20 @@ class SubsWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val repo = ConfigRepository(context)
         val saved = repo.get()
+        val savedCount = repo.countFlow.first()
         provideContent {
             // Zbierane tutaj: dopóki widget działa (blisko minutę), update() nie uruchamia provideGlance od nowa.
             val config by repo.configFlow.collectAsState(initial = saved)
+            val count by repo.countFlow.collectAsState(initial = savedCount)
             val polish by AppLanguage.polish.collectAsState()
             // key: zmiana języka przerysowuje całą treść, bo napisy i zapis liczb nie są parametrami.
-            key(polish) { WidgetBody(config) }
+            key(polish) { WidgetBody(config, count) }
         }
     }
 }
 
 @Composable
-private fun WidgetBody(config: WidgetConfig) {
+private fun WidgetBody(config: WidgetConfig, count: Long?) {
     val size = LocalSize.current
     val context = LocalContext.current
     val density = context.resources.displayMetrics.density
@@ -119,10 +123,10 @@ private fun WidgetBody(config: WidgetConfig) {
                     Logo(accentFilter, logo)
                     Spacer(GlanceModifier.width(12.dp))
                     Column(verticalAlignment = Alignment.CenterVertically) {
-                        Count(config.count, textColor, if (config.largeNumber) 34 else 28, room)
+                        Count(count, textColor, if (config.largeNumber) 34 else 28, room)
                         if (config.showLabel) {
                             Spacer(GlanceModifier.height(2.dp))
-                            Label(config.count, textColor, room)
+                            Label(count, textColor, room)
                         }
                     }
                 }
@@ -135,10 +139,10 @@ private fun WidgetBody(config: WidgetConfig) {
             ) {
                 Logo(accentFilter, if (config.largeNumber) 40.dp else 32.dp)
                 Spacer(GlanceModifier.height(6.dp))
-                Count(config.count, textColor, if (config.largeNumber) 34 else 28, size.width - 24.dp, TextAlign.Center)
+                Count(count, textColor, if (config.largeNumber) 34 else 28, size.width - 24.dp, TextAlign.Center)
                 if (config.showLabel) {
                     Spacer(GlanceModifier.height(2.dp))
-                    Label(config.count, textColor, size.width - 24.dp)
+                    Label(count, textColor, size.width - 24.dp)
                 }
             }
 
@@ -149,7 +153,7 @@ private fun WidgetBody(config: WidgetConfig) {
             ) {
                 Logo(accentFilter, if (config.largeNumber) 30.dp else 26.dp)
                 Spacer(GlanceModifier.width(10.dp))
-                Count(config.count, textColor, if (config.largeNumber) 26 else 22, size.width - 28.dp - 10.dp - if (config.largeNumber) 30.dp else 26.dp)
+                Count(count, textColor, if (config.largeNumber) 26 else 22, size.width - 28.dp - 10.dp - if (config.largeNumber) 30.dp else 26.dp)
             }
         }
     }
@@ -167,14 +171,14 @@ private fun Logo(filter: ColorFilter, dimension: androidx.compose.ui.unit.Dp) {
 
 @Composable
 private fun Count(
-    count: Long,
+    count: Long?,
     color: ColorProvider,
     largest: Int,
     room: Dp,
     align: TextAlign = TextAlign.Start,
 ) {
     // Liczba to cały sens widgetu, więc w wąskim rozmiarze maleje, zamiast kończyć się wielokropkiem.
-    val text = formatCount(count)
+    val text = if (count == null) "—" else formatCount(count)
     Text(
         text = text,
         style = TextStyle(
@@ -188,8 +192,9 @@ private fun Count(
 }
 
 @Composable
-private fun Label(count: Long, color: ColorProvider, room: Dp) {
-    val text = subscribersWord(count)
+private fun Label(count: Long?, color: ColorProvider, room: Dp) {
+    // Bez liczby z YouTube nie zmyślamy jej, tylko mówimy, gdzie zobaczyć powód.
+    val text = if (count == null) tr("Sprawdź kanał w aplikacji", "Check the channel in the app") else subscribersWord(count)
     Text(
         text = text,
         style = TextStyle(color = color, fontSize = fittingSize(12, room, text).sp, fontWeight = FontWeight.Medium),

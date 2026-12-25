@@ -5,6 +5,7 @@ import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.devqube.mysubs.data.ConfigRepository
+import com.devqube.mysubs.data.SyncProblem
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.WidgetPreset
 import com.devqube.mysubs.widget.SubsWidget
@@ -23,6 +24,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = WidgetConfig(),
     )
+
+    /** Prawdziwa liczba z YouTube; null, dopóki jej nie ma. */
+    val count: StateFlow<Long?> = repo.countFlow.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    val problem: StateFlow<SyncProblem?> = repo.problemFlow.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Zapisuje sam wygląd: licznik i kanał mogły się zmienić, odkąd ekran je wczytał. */
     fun update(newConfig: WidgetConfig) {

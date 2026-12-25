@@ -5,6 +5,8 @@ import androidx.glance.appwidget.updateAll
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.devqube.mysubs.data.ConfigRepository
+import com.devqube.mysubs.data.SyncException
+import com.devqube.mysubs.data.SyncProblem
 import com.devqube.mysubs.data.YouTubeRepository
 import com.devqube.mysubs.notify.Notifications
 import com.devqube.mysubs.widget.SubsWidget
@@ -30,7 +32,10 @@ class SubsSyncWorker @JvmOverloads constructor(
         }
 
         val stats = youTube.fetchStats(config.channelId, config.apiKey).getOrElse {
-            return Result.retry()
+            val problem = (it as? SyncException)?.problem ?: SyncProblem.CONNECTION
+            repo.saveProblem(config, problem)
+            // Złego klucza ani ID nie naprawi ponawianie; po poprawce w aplikacji sprawdzamy od razu, a poza tym co 15 minut.
+            return if (problem == SyncProblem.CONNECTION) Result.retry() else Result.success()
         }
 
         // Pobieranie potrafi trwać kilkanaście sekund, więc od tej chwili liczą się ustawienia zapisane teraz, a nie `config`.

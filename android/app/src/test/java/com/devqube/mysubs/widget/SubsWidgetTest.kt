@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.glance.ExperimentalGlanceApi
 import androidx.glance.appwidget.runComposition
 import com.devqube.mysubs.data.AppLanguage
+import com.devqube.mysubs.data.ChannelStats
 import com.devqube.mysubs.data.ConfigRepository
 import com.devqube.mysubs.data.WidgetConfig
 import com.devqube.mysubs.data.appDataStore
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
@@ -43,18 +45,30 @@ class SubsWidgetTest {
     fun start() = runBlocking {
         AppLanguage.setForTest(polish = true)
         context.appDataStore.edit { it.clear() }
-        repo.update { WidgetConfig(count = 100) }
+        repo.update { WidgetConfig(channelId = "A", apiKey = "klucz") }
     }
 
     @Test
     fun aCountSavedAfterTheFirstDrawingIsShown() = runBlocking {
+        repo.saveStats("A", ChannelStats(100, "Kanał A"))
         val shown = withTimeoutOrNull(10_000) {
             SubsWidget().runComposition(context, sizes = listOf(DpSize(250.dp, 110.dp)))
                 .map { textsOf(it) }
-                .onEach { if ("100" in it) repo.update { config -> config.copy(count = 105) } }
+                .onEach { if ("100" in it) repo.saveStats("A", ChannelStats(105, "Kanał A")) }
                 .first { "105" in it }
         }
         assertNotNull("widget dalej pokazuje poprzednią liczbę", shown)
+    }
+
+    @Test
+    fun withoutANumberFromYouTubeTheWidgetSaysSo() = runBlocking {
+        for (config in listOf(WidgetConfig(channelId = "A", apiKey = "zły klucz"), WidgetConfig())) {
+            repo.update { config }
+            val texts = withTimeoutOrNull(10_000) {
+                SubsWidget().runComposition(context, sizes = listOf(DpSize(250.dp, 110.dp))).map { textsOf(it) }.first()
+            }
+            assertEquals(listOf("—", "Sprawdź kanał w aplikacji"), texts)
+        }
     }
 
     private fun textsOf(widget: RemoteViews): List<String> = textsOf(widget.apply(context, FrameLayout(context)))

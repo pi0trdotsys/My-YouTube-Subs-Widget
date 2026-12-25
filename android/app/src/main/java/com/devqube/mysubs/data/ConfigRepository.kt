@@ -21,6 +21,9 @@ private val CONFIG_JSON = stringPreferencesKey("config_json")
 /** Ostatnio zmierzona liczba subskrybentów bieżącego kanału; brak = jeszcze nie zmierzono. */
 private val LAST_KNOWN_COUNT = longPreferencesKey("last_known_count")
 
+/** Dlaczego ostatnia synchronizacja się nie udała; brak = udała się albo jeszcze jej nie było. */
+private val LAST_PROBLEM = stringPreferencesKey("last_problem")
+
 /** Zapisany wynik synchronizacji: ustawienia po zmianie i przyrost od poprzedniego pomiaru (0 przy pierwszym). */
 data class SavedStats(val config: WidgetConfig, val gained: Long)
 
@@ -29,6 +32,23 @@ class ConfigRepository(private val context: Context) {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
     val configFlow: Flow<WidgetConfig> = context.appDataStore.data.map(::decode)
+
+    /** Liczba subskrybentów wybranego kanału albo null, dopóki YouTube jej nie podał. */
+    val countFlow: Flow<Long?> = context.appDataStore.data.map { prefs ->
+        prefs[LAST_KNOWN_COUNT]?.takeIf { decode(prefs).hasChannel }
+    }
+
+    val problemFlow: Flow<SyncProblem?> = context.appDataStore.data.map { prefs ->
+        prefs[LAST_PROBLEM]?.let { name -> SyncProblem.entries.find { it.name == name } }?.takeIf { decode(prefs).hasChannel }
+    }
+
+    /** Zapamiętuje, dlaczego nie udało się sprawdzić kanału [checked]; po zmianie kanału albo klucza to już nieprawda. */
+    suspend fun saveProblem(checked: WidgetConfig, problem: SyncProblem) {
+        context.appDataStore.edit { prefs ->
+            val current = decode(prefs)
+            if (current.channelId == checked.channelId && current.apiKey == checked.apiKey) prefs[LAST_PROBLEM] = problem.name
+        }
+    }
 
     suspend fun get(): WidgetConfig = configFlow.first()
 
@@ -43,6 +63,7 @@ class ConfigRepository(private val context: Context) {
             encode(prefs, new)
             // Liczba z poprzedniego kanału nie mówi nic o przyroście w nowym.
             if (new.channelId != old.channelId) prefs.remove(LAST_KNOWN_COUNT)
+            if (new.channelId != old.channelId || new.apiKey != old.apiKey) prefs.remove(LAST_PROBLEM)
         }
     }
 
@@ -62,6 +83,7 @@ class ConfigRepository(private val context: Context) {
             val previous = prefs[LAST_KNOWN_COUNT] ?: 0L
             encode(prefs, new)
             prefs[LAST_KNOWN_COUNT] = stats.subscriberCount
+            prefs.remove(LAST_PROBLEM)
             saved = SavedStats(new, gained = if (previous > 0) maxOf(0L, stats.subscriberCount - previous) else 0L)
         }
         return saved
